@@ -1,0 +1,14 @@
+{
+  "wall": ["8 create:cut_diorite_bricks | minecraft:polished_diorite", "1 create:small_diorite_bricks | minecraft:polished_diorite"],
+  "cracked": ["3 create:small_diorite_bricks | minecraft:diorite", "2 create:cut_diorite | minecraft:diorite"],
+  "mossy": ["2 create:cut_diorite_bricks | minecraft:diorite", "1 create:cut_diorite | minecraft:diorite"],
+  "rough": ["3 create:cut_diorite | minecraft:diorite", "1 minecraft:diorite"],
+  "base": ["3 minecraft:polished_blackstone_bricks", "1 minecraft:cracked_polished_blackstone_bricks"],
+  "trim": ["1 create:polished_cut_calcite | minecraft:smooth_quartz"],
+  "column": "create:diorite_pillar | minecraft:quartz_pillar",
+  "carved": ["1 create:layered_diorite | minecraft:chiseled_quartz_block"],
+  "sign": ["1 minecraft:chiseled_polished_blackstone"],
+  "smooth": ["1 create:cut_calcite | minecraft:smooth_quartz"],
+  "floor": ["4 minecraft:polished_blackstone_bricks", "1 minecraft:polished_blackstone"],
+  "floor_worn": ["2 minecraft:cracked_polished_blackstone_bricks", "1 minecraft:blackstone"]
+}

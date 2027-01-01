@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:is_jungle",
+    {"id": "esoterra_depths:cloud_forest", "required": false},
+    {"id": "esoterra_depths:fern_gullies", "required": false},
+    {"id": "esoterra_depths:fern_cliffs", "required": false},
+    {"id": "esoterra_depths:jungle_river", "required": false},
+    {"id": "esoterra_depths:veridium_crags", "required": false}
+  ]
+}

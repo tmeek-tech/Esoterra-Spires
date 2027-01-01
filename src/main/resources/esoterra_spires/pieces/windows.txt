@@ -1,0 +1,145 @@
+// Houses
+
+face slit 1 0 -1
+.-.  .T.  ...
+...  .:.  .:.
+...  .:.  .:.
+...  .:.  .:.
+.^.  .T.  ...
+
+face window_low 1 0 -1
+.-.  .T.  ...
+...  T:T  .:.
+...  T:T  .:.
+.^.  .T.  ...
+
+face window_square 1 0 -1
+.---.  TTTTT  .....
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+.^^^.  TTTTT  .....
+
+face window 1 0 -1
+.---.  .TTT.  .....
+.....  T[:]T  .[:].
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+.^^^.  TTTTT  .....
+
+face window_tall 1 0 -1
+.---.  .TOT.  .....
+.....  T[:]T  .[:].
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+.^^^.  TTTTT  .....
+
+// Two lights under one head, a thin column between them
+
+face twin 1 0 -1
+.-----.  .TTTTT.  .......
+.......  .TTOTT.  .......
+.......  T[]T[]T  .::.::.
+.......  T::I::T  .::.::.
+.......  T::I::T  .::.::.
+.......  T::I::T  .::.::.
+.^^^^^.  TTTTTTT  .......
+
+// The same with a latticed ring over the lights: the old people's sign
+
+face twin_ring 1 0 -1
+..---..  ..TTT..  .......
+.v...v.  .T[:]T.  ..:::..
+.......  .T:%:T.  ..:::..
+.......  .T{:}T.  ..:::..
+.......  T[]T[]T  .::.::.
+.......  T::I::T  .::.::.
+.......  T::I::T  .::.::.
+.......  T::I::T  .::.::.
+.......  T::I::T  .::.::.
+.^^^^^.  TTTTTTT  .......
+
+
+// Blind arches: a wall given depth where no window is wanted
+
+face blind 1 0
+.TTT.  .....
+T[.]T  .....
+C...C  .....
+C...C  .....
+C...C  .....
+C...C  .....
+B...B  .....
+
+face niche 1 0 -1
+.---.  .TTT.  .....
+.....  T[:]T  .###.
+.....  T:s:T  .###.
+.....  T:S:T  .###.
+.....  T:S:T  .###.
+.v_v.  TTTTT  .###.
+
+// A small round window, one block of lattice in it
+
+face eye 1 0 -1
+.---.  .TTT.  .....
+.....  T[:]T  .:::.
+.....  T:%:T  .:::.
+.....  T(:)T  .:::.
+.^^^.  .TTT.  .....
+
+// The top storey of a grand house: an open loggia
+
+face loggia 1 0 -1
+.....  TTTTT  TTTTT
+.....  [:::]  [:::]
+.....  I:::I  .:::.
+.....  I:::I  .:::.
+.....  I:::I  .:::.
+.vvv.  iiiii  .:::.
+
+// Two slits side by side, against heat and arrows
+
+face slits 1 0 -1
+.-.-.  .T.T.  .....
+.....  .:#:.  .:#:.
+.....  .:#:.  .:#:.
+.^.^.  .T.T.  .....
+
+// An arch that closes in again under its spring
+
+face horseshoe 1 0 -1
+.---.  TTTTT  .....
+.....  T[:]T  .:::.
+.....  T:::T  .:::.
+.....  T(:)T  .:::.
+.^^^.  TTTTT  .....
+
+// A window closed with a screen of stone
+
+face screen 1 0 -1
+.---.  TTTTT  .....
+.....  T%%%T  .....
+.....  T%%%T  .....
+.^^^.  TTTTT  .....
+
+// A bay that hangs out over the street on brackets, the room behind it open into it
+
+face oriel 1 0 -1
+_____  .....  .....
+TTTTT  T:::T  .:::.
+I:I:I  T:::T  .:::.
+I:I:I  T:::T  .:::.
+TTTTT  TTTTT  .....
+vv-vv  .....  .....
+
+// A door high up, with a stone balcony before it
+
+face balcony 1 0 -1
+.---.  .TTT.  .....
+.....  T[:]T  .[:].
+.....  T:::T  .:::.
+iiiii  T:::T  .:::.
+-----  TTTTT  .....
+.v.v.  .....  .....

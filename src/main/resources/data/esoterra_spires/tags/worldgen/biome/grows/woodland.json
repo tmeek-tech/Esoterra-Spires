@@ -1,0 +1,28 @@
+{
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:meadow",
+    {"id": "esoterra_depths:boulder_downs", "required": false},
+    {"id": "esoterra_depths:calcite_terraces", "required": false},
+    {"id": "esoterra_depths:karst_fields", "required": false},
+    {"id": "esoterra_depths:oak_parkland", "required": false},
+    {"id": "esoterra_depths:pale_heath", "required": false},
+    {"id": "esoterra_depths:prairie", "required": false},
+    {"id": "esoterra_depths:fernwood_dells", "required": false},
+    {"id": "esoterra_depths:forest_edge", "required": false},
+    {"id": "esoterra_depths:old_oakwood", "required": false},
+    {"id": "esoterra_depths:rootheave_wood", "required": false},
+    {"id": "esoterra_depths:deepwood", "required": false},
+    {"id": "esoterra_depths:dark_forest_edge", "required": false},
+    {"id": "esoterra_depths:birch_glades", "required": false},
+    {"id": "esoterra_depths:birch_forest_edge", "required": false},
+    {"id": "esoterra_depths:silverwood", "required": false},
+    {"id": "esoterra_depths:tarn_basins", "required": false}
+  ]
+}

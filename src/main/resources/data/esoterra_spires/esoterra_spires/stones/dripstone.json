@@ -1,0 +1,17 @@
+{
+  "wall": ["8 create:cut_dripstone_bricks | minecraft:bricks", "1 create:small_dripstone_bricks | minecraft:bricks"],
+  "cracked": ["2 create:small_dripstone_bricks | minecraft:bricks", "2 create:cut_dripstone | minecraft:bricks"],
+  "mossy": ["3 create:cut_dripstone_bricks | minecraft:bricks"],
+  "rough": ["4 create:cut_dripstone | minecraft:bricks", "2 minecraft:dripstone_block", "1 minecraft:packed_mud"],
+  "rough_mossy": ["2 create:cut_dripstone | minecraft:bricks"],
+  "base": ["2 minecraft:dripstone_block", "2 create:cut_dripstone | minecraft:bricks", "1 minecraft:packed_mud"],
+  "trim": ["1 create:polished_cut_limestone | minecraft:smooth_sandstone"],
+  "column": "create:dripstone_pillar | minecraft:bricks",
+  "carved": ["1 create:layered_dripstone | minecraft:bricks"],
+  "sign": ["1 esoterra_depths:glyph_sandstone | minecraft:chiseled_sandstone"],
+  "smooth": ["1 create:cut_dripstone | minecraft:bricks"],
+  "floor": ["3 create:polished_cut_dripstone | minecraft:bricks", "2 create:polished_cut_limestone | minecraft:smooth_sandstone"],
+  "paving": ["3 create:small_dripstone_bricks | minecraft:bricks", "2 create:cut_dripstone_bricks | minecraft:bricks"],
+  "paving_worn": ["2 create:cut_dripstone | minecraft:bricks", "1 minecraft:dripstone_block"],
+  "paving_mossy": ["1 create:cut_dripstone | minecraft:bricks"]
+}

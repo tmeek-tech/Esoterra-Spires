@@ -1,0 +1,17 @@
+{
+  "wall": ["8 esoterra_core:anorthosite_bricks | create:cut_diorite_bricks | minecraft:polished_diorite"],
+  "cracked": ["2 esoterra_core:cobbled_anorthosite | create:small_diorite_bricks | minecraft:diorite", "1 create:cut_limestone | minecraft:diorite"],
+  "mossy": ["2 esoterra_core:anorthosite_bricks | create:cut_diorite_bricks | minecraft:diorite", "1 minecraft:mossy_cobblestone"],
+  "rough": ["4 esoterra_core:cobbled_anorthosite | create:cut_diorite | minecraft:diorite", "2 minecraft:cobblestone"],
+  "rough_mossy": ["2 minecraft:mossy_cobblestone", "1 esoterra_core:cobbled_anorthosite | minecraft:diorite"],
+  "base": ["2 esoterra_core:cobbled_anorthosite | minecraft:diorite", "2 minecraft:cobblestone"],
+  "trim": ["1 create:polished_cut_limestone | minecraft:polished_andesite"],
+  "column": "create:diorite_pillar | minecraft:polished_diorite",
+  "carved": ["1 create:layered_diorite | minecraft:polished_diorite"],
+  "sign": ["1 esoterra_depths:glyph_stone | minecraft:chiseled_stone_bricks"],
+  "smooth": ["1 esoterra_core:polished_anorthosite | create:cut_diorite | minecraft:polished_diorite"],
+  "floor": ["2 esoterra_core:polished_anorthosite | minecraft:polished_diorite", "1 create:polished_cut_limestone | minecraft:polished_andesite"],
+  "paving": ["2 esoterra_core:cobbled_anorthosite | minecraft:cobblestone", "1 minecraft:cobblestone"],
+  "paving_worn": ["2 esoterra_core:cobbled_anorthosite | minecraft:cobblestone", "1 minecraft:gravel"],
+  "paving_mossy": ["2 minecraft:mossy_cobblestone", "1 esoterra_core:cobbled_anorthosite | minecraft:cobblestone"]
+}

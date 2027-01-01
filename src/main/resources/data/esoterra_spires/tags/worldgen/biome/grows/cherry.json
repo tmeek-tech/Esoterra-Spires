@@ -1,0 +1,6 @@
+{
+  "values": [
+    "minecraft:cherry_grove",
+    {"id": "esoterra_depths:cherry_springs", "required": false}
+  ]
+}

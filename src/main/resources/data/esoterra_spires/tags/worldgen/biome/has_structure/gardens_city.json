@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "esoterra_depths:seep_beds",
+      "required": false
+    },
+    {
+      "id": "esoterra_depths:chimney_halls",
+      "required": false
+    },
+    {
+      "id": "esoterra_depths:vent_domes",
+      "required": false
+    },
+    {
+      "id": "esoterra_depths:blacklight_groves",
+      "required": false
+    },
+    {
+      "id": "esoterra_depths:starlit_seeps",
+      "required": false
+    }
+  ]
+}

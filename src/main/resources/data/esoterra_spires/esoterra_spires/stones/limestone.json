@@ -1,0 +1,17 @@
+{
+  "wall": ["9 create:cut_limestone_bricks | minecraft:stone_bricks", "1 create:polished_cut_limestone | minecraft:stone_bricks", "1 create:small_limestone_bricks | minecraft:stone_bricks"],
+  "cracked": ["3 create:small_limestone_bricks | minecraft:cracked_stone_bricks", "3 create:cut_limestone | minecraft:cracked_stone_bricks"],
+  "mossy": ["4 create:cut_limestone_bricks | minecraft:mossy_stone_bricks", "2 minecraft:mossy_stone_bricks", "1 minecraft:mossy_cobblestone"],
+  "rough": ["5 create:cut_limestone | minecraft:cobblestone", "3 create:limestone | minecraft:cobblestone", "2 create:small_limestone_bricks | minecraft:stone_bricks", "1 minecraft:cobblestone"],
+  "rough_mossy": ["3 create:cut_limestone | minecraft:mossy_cobblestone", "2 minecraft:mossy_cobblestone", "1 minecraft:mossy_stone_bricks"],
+  "base": ["3 create:polished_cut_limestone | minecraft:cobblestone", "2 minecraft:cobblestone", "1 minecraft:stone", "2 create:limestone | minecraft:cobblestone"],
+  "trim": ["1 create:polished_cut_limestone | minecraft:polished_andesite"],
+  "column": "create:limestone_pillar | minecraft:polished_andesite",
+  "carved": ["1 create:layered_limestone | minecraft:chiseled_stone_bricks"],
+  "sign": ["1 esoterra_depths:glyph_stone | minecraft:chiseled_stone_bricks"],
+  "smooth": ["1 create:cut_limestone | minecraft:smooth_stone"],
+  "floor": ["3 create:polished_cut_limestone | minecraft:stone_bricks", "2 create:cut_limestone_bricks | minecraft:stone_bricks", "1 create:cut_limestone | minecraft:cobblestone"],
+  "paving": ["4 create:small_limestone_bricks | minecraft:stone_bricks", "2 create:cut_limestone_bricks | minecraft:cobblestone", "2 minecraft:cobblestone"],
+  "paving_worn": ["2 create:cut_limestone | minecraft:cobblestone", "2 minecraft:cobblestone", "1 minecraft:gravel"],
+  "paving_mossy": ["3 minecraft:mossy_cobblestone", "2 create:small_limestone_bricks | minecraft:mossy_stone_bricks", "1 minecraft:mossy_stone_bricks"]
+}

@@ -1,0 +1,42 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+logoFile = "icon.png"
+logoBlur = false
+description = '''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+# Everything below is optional. The cities read the land these make, so they load first.
+[[dependencies.${mod_id}]]
+modId = "tectonic"
+mandatory = false
+versionRange = "[3.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Esoterra: Depths (0.46.0 and on: the land layout and its biomes). The cities take its ground and its trees.
+[[dependencies.${mod_id}]]
+modId = "esoterra_depths"
+mandatory = false
+versionRange = "[0.46.0,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -1,0 +1,114 @@
+package com.esoterra.spires.world;
+
+import com.esoterra.spires.Spires;
+import com.esoterra.spires.city.City;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.feature.BambooFeature;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
+import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.BushFoliagePlacer;
+import net.minecraft.world.level.levelgen.structure.Structure;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * What the wild may not do inside a city while the world is made. Grass, flowers, ferns, mushrooms and fallen leaves come up in the streets as they do
+ * anywhere in that land, beside those that the city has there itself, and its trees take root in the courts, in the squares and in the middle of a lane here
+ * and there. Its boulders, lakes and landslips stay outside the walls, and so do villages and other people's ruins. What lies deep in the ground is no
+ * business of the city's.
+ */
+public final class KeepOut {
+    private KeepOut() {}
+
+    private enum Rule {
+        /** Comes up anywhere. */
+        FREE,
+        /** Kept out of the city's ground, by where it would stand. */
+        BY_PLACE,
+        /** Works a whole chunk's ground at once: kept out of every chunk of a city. */
+        BY_CHUNK,
+        /** Depths lays the ground of its lands so, and leaves a city its room by itself, if it knows of cities ({@link DepthsLand}). */
+        GROUND,
+        /** The land's own trees, bushes and bamboo: they come up where there is room and light. */
+        TREE
+    }
+
+    /** How far under the city's ground its rule ends. */
+    private static final int DEEP = 14;
+    private static final Set<String> SMALL = Set.of("random_patch", "flower", "no_bonemeal_flower", "simple_block", "block_column", "multiface_growth", "vines", "seagrass", "kelp", "sea_pickle",
+            "freeze_top_layer", "random_selector", "simple_random_selector", "random_boolean_selector", "ore", "scattered_ore", "no_op", "geode");
+    /** Of Depths' features that shape the ground, those that keep to the columns of their own chunk. */
+    private static final Set<String> DEPTHS_GROUND = Set.of("steep_ground", "cold_ground", "dry_ground", "karst_pavement", "coast_ground", "water_ground", "wet_land", "fern_gullies", "veridium_crags",
+            "land_blend", "marsh_edge", "blown_sand", "fine_sand");
+    /** And those that set something down on it or cut into it. */
+    private static final Set<String> DEPTHS_LARGE = Set.of("boulder", "fallen_log", "mountain_rock", "mountain_pool", "dead_wood", "calcite_terraces", "root_knoll", "waterhole", "giant_mushroom",
+            "cave_rim_plants", "swamp_pools", "cave_rims", "cliff_caves");
+    private static final Map<Feature<?>, Rule> RULES = new ConcurrentHashMap<>();
+
+    private static Rule rule(Feature<?> f) {
+        return RULES.computeIfAbsent(f, k -> {
+            ResourceLocation id = BuiltInRegistries.FEATURE.getKey(k);
+            if (id == null) return Rule.BY_PLACE;
+            String name = id.getPath();
+            if (id.getNamespace().equals(Spires.MOD_ID)) return Rule.FREE;
+            if (k instanceof TreeFeature || k instanceof BambooFeature || name.equals("tree")) return Rule.TREE;
+            if (id.getNamespace().equals("minecraft") && SMALL.contains(name)) return Rule.FREE;
+            if (id.getNamespace().equals("esoterra_depths")) return DEPTHS_GROUND.contains(name) ? Rule.GROUND : DEPTHS_LARGE.contains(name) ? Rule.BY_CHUNK : Rule.FREE;
+            return Rule.BY_PLACE;
+        });
+    }
+
+    /** Whether a feature is kept out of the place it was about to be set down in. */
+    public static boolean feature(WorldGenLevel level, ChunkGenerator generator, ConfiguredFeature<?, ?> f, BlockPos at) {
+        // saplings and bone meal in a finished world are the players' own
+        if (!(level instanceof WorldGenRegion) || Builder.PLANTING.get()) return false;
+        // nothing that starts in one of the cities below, or close outside: it might reach into a part of one that is built already. Within its own chunk ore may
+        if (DeepCities.holds(level, generator, at, 14)) {
+            ResourceLocation id = BuiltInRegistries.FEATURE.getKey(f.feature());
+            return id == null || !id.getPath().contains("ore");
+        }
+        Rule rule = rule(f.feature());
+        if (rule == Rule.FREE || rule == Rule.GROUND && DepthsLand.met()) return false;
+        // beds of plants that only take earth and sand, such as dune grass, leave the city's stones alone
+        if (f.config() instanceof VegetationPatchConfiguration v && !Blocks.STONE.defaultBlockState().is(v.replaceable)) return false;
+        Cities.World w = Cities.world(generator, level.getSeed());
+        if (w == null || !level.getLevel().structureManager().shouldGenerateStructures()) return false;
+        Cities.Cell c = w.near(at.getX(), at.getZ(), 40);
+        if (c == null) return false;
+        City city = c.city();
+        if (rule == Rule.BY_CHUNK || rule == Rule.GROUND) return city.outside((at.getX() & ~15) + 8, (at.getZ() & ~15) + 8) < 22;
+        double out = city.outside(at.getX(), at.getZ()), over = at.getY() - city.level(at.getX(), at.getZ());
+        if (out >= 9 || over <= -DEEP) return false;
+        // no tree on a roof, and the sand may lie deep in a street
+        return rule != Rule.TREE || over > 16 || !city.roots(at.getX(), at.getZ(), f.config() instanceof TreeConfiguration t && t.foliagePlacer instanceof BushFoliagePlacer);
+    }
+
+    /** Whether another structure is kept from starting in a chunk, a city being there. */
+    public static boolean structure(Holder<Structure> structure, ChunkGenerator generator, long seed, ChunkPos chunk) {
+        Structure s = structure.value();
+        if (s instanceof CityStructure) return false;
+        String id = structure.unwrapKey().map(k -> k.location().getPath()).orElse("");
+        if (s.step() != GenerationStep.Decoration.SURFACE_STRUCTURES && !id.contains("mesa") && !id.contains("trail_ruins") && !id.contains("ruin")) return false;
+        Cities.World w = Cities.world(generator, seed);
+        if (w == null) return false;
+        // those whose people shoot at whoever comes by are kept out of sight of the walls
+        int x = chunk.getMiddleBlockX(), z = chunk.getMiddleBlockZ(), far = id.contains("outpost") || id.contains("mansion") ? 260 : 90;
+        Cities.Cell c = w.near(x, z, far + 10);
+        return c != null && c.city().outside(x, z) < far;
+    }
+}

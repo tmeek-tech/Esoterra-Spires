@@ -1,0 +1,19 @@
+{
+  "great": {"moon": 1},
+  "houses": {"moon": 5, "moon_grey": 2, "night": 1},
+  "roofs": ["1 minecraft:amethyst_block"],
+  "bronze": ["1 minecraft:amethyst_block"],
+  "bronze_post": ["1 create:polished_cut_calcite_wall | minecraft:polished_blackstone_wall"],
+  "slates": ["1 minecraft:polished_blackstone_bricks"],
+  "lamp": ["1 minecraft:pearlescent_froglight"],
+  "lamp_out": ["1 minecraft:tinted_glass"],
+  "glass": ["2 minecraft:purple_stained_glass_pane", "2 minecraft:magenta_stained_glass_pane", "1 minecraft:light_blue_stained_glass_pane"],
+  "gravel": ["1 minecraft:blackstone"],
+  "moss": ["1 esoterra_depths:black_dripstone | minecraft:blackstone"],
+  "rock": ["5 esoterra_depths:black_dripstone | minecraft:deepslate", "2 minecraft:deepslate"],
+  "fix": {
+    "lantern": "minecraft:candle[candles=1,lit=true]",
+    "crystal": ["minecraft:amethyst_cluster[facing=up]", "minecraft:amethyst_cluster[facing=down]", "minecraft:medium_amethyst_bud[facing=up]", "minecraft:medium_amethyst_bud[facing=down]"],
+    "crystal_side": "minecraft:amethyst_cluster[facing=%]"
+  }
+}

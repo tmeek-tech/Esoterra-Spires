@@ -1,0 +1,17 @@
+{
+  "wall": ["6 minecraft:mud_bricks", "2 minecraft:packed_mud"],
+  "cracked": ["2 minecraft:packed_mud", "1 minecraft:mud_bricks"],
+  "mossy": ["1 minecraft:mud_bricks"],
+  "rough": ["3 minecraft:packed_mud", "1 minecraft:mud_bricks", "1 minecraft:sandstone"],
+  "rough_mossy": ["2 minecraft:packed_mud", "1 minecraft:mud_bricks"],
+  "base": ["2 minecraft:sandstone", "2 minecraft:packed_mud"],
+  "trim": ["1 minecraft:smooth_sandstone"],
+  "column": "minecraft:smooth_sandstone",
+  "carved": ["1 minecraft:chiseled_sandstone"],
+  "sign": ["1 esoterra_depths:glyph_sandstone | minecraft:chiseled_sandstone"],
+  "smooth": ["1 minecraft:smooth_sandstone"],
+  "floor": ["2 minecraft:smooth_sandstone", "2 minecraft:mud_bricks"],
+  "paving": ["2 minecraft:mud_bricks", "2 minecraft:sandstone"],
+  "paving_worn": ["2 minecraft:packed_mud", "1 minecraft:sandstone"],
+  "paving_mossy": ["1 minecraft:packed_mud"]
+}

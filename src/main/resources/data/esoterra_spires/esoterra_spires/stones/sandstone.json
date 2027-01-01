@@ -1,0 +1,17 @@
+{
+  "wall": ["6 minecraft:cut_sandstone", "4 minecraft:smooth_sandstone", "1 minecraft:sandstone"],
+  "cracked": ["3 minecraft:sandstone", "1 minecraft:smooth_sandstone", "1 immersive_weathering:sandy_dirt | minecraft:sandstone"],
+  "mossy": ["1 minecraft:sandstone"],
+  "rough": ["6 minecraft:sandstone", "2 minecraft:smooth_sandstone", "1 immersive_weathering:sandy_dirt | minecraft:sandstone"],
+  "rough_mossy": ["1 minecraft:sandstone"],
+  "base": ["3 minecraft:sandstone", "2 minecraft:smooth_sandstone", "1 create:cut_limestone | minecraft:sandstone"],
+  "trim": ["1 create:polished_cut_limestone | minecraft:smooth_sandstone"],
+  "column": "create:limestone_pillar | minecraft:cut_sandstone",
+  "carved": ["1 minecraft:chiseled_sandstone"],
+  "sign": ["1 esoterra_depths:glyph_sandstone | minecraft:chiseled_sandstone"],
+  "smooth": ["1 minecraft:smooth_sandstone"],
+  "floor": ["3 minecraft:smooth_sandstone", "2 minecraft:cut_sandstone"],
+  "paving": ["3 minecraft:cut_sandstone", "2 minecraft:sandstone", "1 create:small_limestone_bricks | minecraft:sandstone"],
+  "paving_worn": ["3 minecraft:sandstone", "1 immersive_weathering:sandy_dirt | minecraft:sandstone"],
+  "paving_mossy": ["1 minecraft:sandstone"]
+}

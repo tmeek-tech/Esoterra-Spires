@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "esoterra_spires:gardens_city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1291846033,
+    "spacing": 64,
+    "separation": 32
+  }
+}

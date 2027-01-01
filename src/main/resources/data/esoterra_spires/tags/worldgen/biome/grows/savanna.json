@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:is_savanna",
+    {"id": "esoterra_depths:baobab_woodland", "required": false},
+    {"id": "esoterra_depths:high_steppe", "required": false},
+    {"id": "esoterra_depths:savanna_river", "required": false},
+    {"id": "esoterra_depths:savanna_wetland", "required": false},
+    {"id": "esoterra_depths:thorn_scrub", "required": false},
+    {"id": "esoterra_depths:sun_cliffs", "required": false}
+  ]
+}

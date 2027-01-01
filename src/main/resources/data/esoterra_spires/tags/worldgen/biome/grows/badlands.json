@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#minecraft:is_badlands",
+    {"id": "esoterra_depths:red_cliffs", "required": false},
+    {"id": "esoterra_depths:red_river", "required": false},
+    {"id": "esoterra_depths:lone_monoliths", "required": false}
+  ]
+}

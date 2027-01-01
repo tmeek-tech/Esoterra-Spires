@@ -1,0 +1,16 @@
+{
+ "commands.esoterra_spires.cities.none": "This world has no cities",
+ "commands.esoterra_spires.cities.one": "%s %s %s, %s blocks across, in %s, built of %s",
+ "commands.esoterra_spires.cities.all": "%s cities in %s cells (%s ms)",
+ "entity.esoterra_spires.sunback": "Sunback",
+ "item.esoterra_spires.sunback_spawn_egg": "Sunback Spawn Egg",
+ "subtitles.esoterra_spires.ambient.city.rings": "A ring hums far off",
+ "subtitles.esoterra_spires.ambient.city.glass": "A glass sings far off",
+ "subtitles.esoterra_spires.entity.sunback.ambient": "Sunback rumbles",
+ "subtitles.esoterra_spires.entity.sunback.hurt": "Sunback hurts",
+ "subtitles.esoterra_spires.entity.sunback.death": "Sunback dies",
+ "advancements.esoterra_spires.city.title": "Nobody Home",
+ "advancements.esoterra_spires.city.description": "Walk into one of the great ruined cities",
+ "advancements.esoterra_spires.gardens_city.title": "Night Garden",
+ "advancements.esoterra_spires.gardens_city.description": "Walk into one of the cities of the Deep Gardens"
+}

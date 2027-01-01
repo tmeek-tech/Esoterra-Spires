@@ -1,0 +1,204 @@
+package com.esoterra.spires.lizard.body;
+
+import org.joml.Vector3d;
+
+/**
+ * The Sunback's body measured from its shape (geometry/sunback.json, written by tools/art/sunback.py): the joints of its
+ * spine from the hinge of its head to the tip of its tail, how high each rides over the rock it walks on, how thick its
+ * tail is along its length, and its six legs. This package came from Esoterra: Depths' Mossback, the lizard of the caves,
+ * and grew a third pair of legs. The body ({@link LizardBody}) moves these joints; the mesh
+ * ({@link LizardRig}) hangs the drawn shape on them.
+ *
+ * <p>Lengths are in blocks of the body's own world, which is {@link #SIZE} times as large in the game's, unless they say otherwise; {@link #rest} is in the
+ * model's own units (1/16 block, y down).
+ */
+public final class LizardSpec {
+    /** How much larger it is in the game than it is worked out: about ten blocks from its snout to the tip of its tail. */
+    public static final double SIZE = 2.25;
+    /** The joints: the head's hinge, the neck's root, the shoulders, the middle, the hips, the tail's root, then the tail. */
+    public static final int HEAD = 0, NECK = 1, SHOULDERS = 2, MIDDLE = 3, HIPS = 4, TAIL_BASE = 5;
+    public final int head = HEAD, neck = NECK, shoulders = SHOULDERS, middle = MIDDLE, hips = HIPS, tailBase = TAIL_BASE;
+    /** The tail's parts, root first; each one's pivot is a joint (tail1 at TAIL_BASE), and the last ends at the tip. */
+    public static final String[] TAIL = {"tail1", "tail2", "tail3", "tail4", "tail5"};
+    /** The legs, in the order the body keeps its feet: a left and a right one of the front, the middle and the hind pair. */
+    public static final String[] LEGS = {"front_left", "front_right", "middle_left", "middle_right", "hind_left", "hind_right"};
+
+    /** Each joint where it lies in the model at rest (model units). */
+    public final Vector3d[] rest;
+    /** How far along the spine each joint lies from the head's hinge. */
+    public final double[] arc;
+    /** How high each joint rides over flat rock. */
+    public final double[] ride;
+    /** How far the body reaches below each joint (its belly; the tail lies this far out from the rock it rests on). */
+    public final double[] radius;
+    public final Leg[] legs = new Leg[LEGS.length];
+
+    /** A stride's length walking and trotting, and the furthest a foot lands ahead of where it would rest. */
+    public final double walkStride = 1.05, trotStride = 1.6, maxStep = 0.45;
+
+    /**
+     * Crouched in wait (0.37.4, Taran: "crouch low to the ground when waiting in ambush"): its belly on the rock and its
+     * trunk pressed flat, its ribs spread as a lizard's are when it flattens itself, at its chest and hips this much as
+     * tall ({@link #CROUCH_FLAT}) and this much as wide ({@link #CROUCH_SPREAD}), less of both toward its head and along
+     * its tail ({@link #flatShare}); its belly {@link #CROUCH_GAP} off the rock, the hinge of its head {@link #CROUCH_HEAD}
+     * over it (its jaw and throat just clear of the rock).
+     */
+    public static final double CROUCH_FLAT = 0.72, CROUCH_SPREAD = 1.12, CROUCH_GAP = 0.02, CROUCH_HEAD = 0.33;
+    /** Crouched, its feet rest this much further out to each side, the front ones this much further ahead and the hind ones back. */
+    public static final double CROUCH_STANCE = 0.14, CROUCH_FORE = 0.08, CROUCH_AFT = 0.06;
+    /** How high each joint rides over flat rock crouched (the tail past its root lies on the rock as it always does). */
+    public final double[] low;
+
+    /** One leg, measured from its shoulder (or hip). */
+    public static final class Leg {
+        public final String name;
+        /** The spine joint it hangs from (SHOULDERS, MIDDLE or HIPS). */
+        public final int joint;
+        /** Its pair: 1 ahead, 0 in the middle, -1 behind. */
+        public final int pair;
+        /** +1 for a left leg (the model's +x), -1 for a right one. */
+        public final int side;
+        public final boolean front;
+        /** Its shoulder: out to the side of the spine, and down under it. */
+        public final double lateral, drop;
+        /** Where its foot rests when it stands: out to the side of the spine, and ahead of the shoulder (behind if less than 0). */
+        public final double stance, fore;
+        /** The upper leg (shoulder to elbow), the lower leg (elbow to ankle), and the sole (ankle to the rock). */
+        public final double upper, lower, sole;
+
+        Leg(String name, int joint, int side, int pair, double lateral, double drop, double stance, double fore,
+            double upper, double lower, double sole) {
+            this.name = name; this.joint = joint; this.side = side; this.pair = pair; this.front = pair > 0;
+            this.lateral = lateral; this.drop = drop; this.stance = stance; this.fore = fore;
+            this.upper = upper; this.lower = lower; this.sole = sole;
+        }
+
+        public double reach() { return upper + lower; }
+    }
+
+    private LizardSpec(Vector3d[] rest, double[] arc, double[] ride, double[] radius) {
+        this.rest = rest;
+        this.arc = arc;
+        this.ride = ride;
+        this.radius = radius;
+        int n = arc.length;
+        low = new double[n];
+        for (int i = 0; i < n; i++) {
+            if (i == HEAD) low[i] = Math.min(ride[i], CROUCH_HEAD);
+            else if (i <= TAIL_BASE) low[i] = Math.min(ride[i], radius[i] * flat(flatShare(arc[i])) + CROUCH_GAP);
+            else low[i] = ride[i];
+        }
+    }
+
+    /**
+     * How much of its crouch's flattening the body takes at {@code s} along its spine: all of it over its chest and hips,
+     * easing in along its neck from the hinge of its head (the head itself keeps its shape) and out along the first two
+     * parts of its tail.
+     */
+    public double flatShare(double s) {
+        double a = arc[HEAD], b = arc[SHOULDERS], c = arc[HIPS], d = arc[TAIL_BASE + 2];
+        if (s <= a || s >= d) return 0.0;
+        if (s < b) return smooth((s - a) / (b - a));
+        if (s <= c) return 1.0;
+        return 1.0 - smooth((s - c) / (d - c));
+    }
+
+    /** How tall the trunk is, crouched, where it takes {@code share} of the flattening (1 standing). */
+    public static double flat(double share) { return 1.0 - (1.0 - CROUCH_FLAT) * share; }
+    /** How wide the trunk is, crouched, where it takes {@code share} of the flattening (1 standing). */
+    public static double spread(double share) { return 1.0 + (CROUCH_SPREAD - 1.0) * share; }
+
+    /** 0 to 1 eased at both ends. */
+    public static double smooth(double t) {
+        t = Math.max(0.0, Math.min(1.0, t));
+        return t * t * (3.0 - 2.0 * t);
+    }
+
+    /** The whole spine's length, head's hinge to tail tip. */
+    public double length() { return arc[arc.length - 1]; }
+
+    /** The length along the spine between two joints. */
+    public double length(int i, int j) { return Math.abs(arc[j] - arc[i]); }
+
+    /** Where along the spine (from the head's hinge) a point of the body's trunk lies, from its z in the model. */
+    public double trunkArc(double modelZ) {
+        int last = TAIL_BASE;
+        if (modelZ <= rest[0].z) return arc[0] + (modelZ - rest[0].z) / 16.0;
+        for (int i = 0; i < last; i++) {
+            double z0 = rest[i].z, z1 = rest[i + 1].z;
+            if (modelZ <= z1) return arc[i] + (arc[i + 1] - arc[i]) * (modelZ - z0) / (z1 - z0);
+        }
+        return arc[last] + (modelZ - rest[last].z) / 16.0;
+    }
+
+    public static LizardSpec of(CreatureShape shape) {
+        int n = TAIL_BASE + TAIL.length + 1;
+        Vector3d[] rest = new Vector3d[n];
+        CreatureShape.Part chest = shape.part("chest"), neck = shape.part("neck"), head = shape.part("head");
+        CreatureShape.Part frontLeg = shape.part("front_left_upper"), hindLeg = shape.part("hind_left_upper");
+        rest[HEAD] = new Vector3d(head.restPivot);
+        rest[NECK] = new Vector3d(neck.restPivot);
+        rest[MIDDLE] = new Vector3d(chest.restPivot);
+        for (int i = 0; i < TAIL.length; i++) rest[TAIL_BASE + i] = new Vector3d(shape.part(TAIL[i]).restPivot);
+        // the tip: the last part's end, its centre line carried on the way the tail's pivots step down
+        CreatureShape.Part last = shape.part(TAIL[TAIL.length - 1]);
+        double depth = 0;
+        for (CreatureShape.Box b : last.boxes) depth = Math.max(depth, b.z() + b.d());
+        Vector3d tip = new Vector3d(0, 0.5, depth);
+        last.restTurn.transform(tip);
+        rest[n - 1] = tip.add(last.restPivot);
+        // shoulders and hips: on the line from the neck's root to the middle and from the middle to the tail's root, where the legs hang
+        rest[SHOULDERS] = between(rest[NECK], rest[MIDDLE], frontLeg.restPivot.z);
+        rest[HIPS] = between(rest[MIDDLE], rest[TAIL_BASE], hindLeg.restPivot.z);
+
+        double[] arc = new double[n], ride = new double[n], radius = new double[n];
+        for (int i = 1; i < n; i++) arc[i] = arc[i - 1] + rest[i].distance(rest[i - 1]) / 16.0;
+        for (int i = 0; i < n; i++) ride[i] = (24.0 - rest[i].y) / 16.0;
+        // the trunk's belly under each joint (chest, hips, neck boxes), the tail's from each tail part
+        radius[HEAD] = belly(head, 0.0);
+        radius[NECK] = belly(neck, 0.0) + (neck.restPivot.y - rest[NECK].y) / 16.0;
+        radius[SHOULDERS] = belly(chest, 0.0) + (chest.restPivot.y - rest[SHOULDERS].y) / 16.0;
+        radius[MIDDLE] = belly(chest, 0.0);
+        radius[HIPS] = belly(shape.part("hips"), 0.0) + (chest.restPivot.y - rest[HIPS].y) / 16.0;
+        for (int i = 0; i < TAIL.length; i++) radius[TAIL_BASE + i] = belly(shape.part(TAIL[i]), 0.0);
+        radius[n - 1] = Math.max(0.06, belly(last, 0.5));
+
+        LizardSpec spec = new LizardSpec(rest, arc, ride, radius);
+        for (int k = 0; k < LEGS.length; k++) {
+            String name = LEGS[k];
+            int pair = 1 - k / 2;
+            int side = (k % 2 == 0) ? 1 : -1;
+            int joint = pair > 0 ? SHOULDERS : pair < 0 ? HIPS : MIDDLE;
+            CreatureShape.Part up = shape.part(name + "_upper"), lo = shape.part(name + "_lower"), foot = shape.part(name + "_foot");
+            double lateral = Math.abs(up.restPivot.x) / 16.0;
+            double drop = (up.restPivot.y - rest[joint].y) / 16.0;
+            double upper = len(lo) / 16.0, lower = len(foot) / 16.0;
+            double sole = 0;
+            for (CreatureShape.Box b : foot.boxes) sole = Math.max(sole, b.y() + b.h());
+            sole /= 16.0;
+            // where each foot rests: a little narrower than the model's own stance (so it reaches further forward and
+            // back), the front feet a touch ahead of the shoulders, the hind feet under the hips
+            // (the middle ones stand a little wider, so that its feet pass one another)
+            double stance = pair > 0 ? 0.78 : pair < 0 ? 0.76 : 0.88;
+            double fore = pair > 0 ? 0.07 : pair < 0 ? -0.03 : 0.0;
+            spec.legs[k] = new Leg(name, joint, side, pair, lateral, drop, stance, fore, upper, lower, sole);
+        }
+        return spec;
+    }
+
+    /** How far a part's boxes reach below a line {@code above} model units under its pivot, in blocks. */
+    private static double belly(CreatureShape.Part p, double above) {
+        double low = 0;
+        for (CreatureShape.Box b : p.boxes) low = Math.max(low, b.y() + b.h() + b.inflate());
+        return Math.max(0.0, low - above) / 16.0;
+    }
+
+    private static double len(CreatureShape.Part p) {
+        return Math.sqrt(p.px * p.px + p.py * p.py + p.pz * p.pz);
+    }
+
+    private static Vector3d between(Vector3d a, Vector3d b, double z) {
+        double t = (z - a.z) / (b.z - a.z);
+        return new Vector3d(a).lerp(b, t);
+    }
+}

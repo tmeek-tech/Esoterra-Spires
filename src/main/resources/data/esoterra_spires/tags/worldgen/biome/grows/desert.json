@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:desert",
+    {"id": "esoterra_depths:dune_sea", "required": false},
+    {"id": "esoterra_depths:rocky_desert", "required": false},
+    {"id": "esoterra_depths:salt_flats", "required": false},
+    {"id": "esoterra_depths:sand_river", "required": false},
+    {"id": "esoterra_depths:oasis", "required": false}
+  ]
+}

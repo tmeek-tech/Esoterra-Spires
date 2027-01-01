@@ -1,0 +1,36 @@
+{
+  "parent": "esoterra_spires:city",
+  "display": {
+    "icon": {
+      "item": "minecraft:pearlescent_froglight"
+    },
+    "title": {
+      "translate": "advancements.esoterra_spires.gardens_city.title"
+    },
+    "description": {
+      "translate": "advancements.esoterra_spires.gardens_city.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "in_a_city": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "esoterra_spires:gardens_city"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

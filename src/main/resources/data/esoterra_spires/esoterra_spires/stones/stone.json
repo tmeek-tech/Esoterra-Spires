@@ -1,0 +1,17 @@
+{
+  "wall": ["9 minecraft:stone_bricks", "1 minecraft:cracked_stone_bricks"],
+  "cracked": ["4 minecraft:cracked_stone_bricks", "1 minecraft:cobblestone"],
+  "mossy": ["4 minecraft:mossy_stone_bricks", "1 minecraft:mossy_cobblestone"],
+  "rough": ["5 minecraft:cobblestone", "2 minecraft:stone", "1 minecraft:andesite"],
+  "rough_mossy": ["4 minecraft:mossy_cobblestone", "1 immersive_weathering:mossy_stone | minecraft:mossy_cobblestone"],
+  "base": ["3 minecraft:cobblestone", "1 minecraft:cobbled_deepslate", "1 minecraft:mossy_cobblestone", "1 minecraft:stone"],
+  "trim": ["1 create:polished_cut_limestone | minecraft:polished_andesite"],
+  "column": "create:limestone_pillar | minecraft:polished_andesite",
+  "carved": ["1 minecraft:chiseled_stone_bricks"],
+  "sign": ["1 esoterra_depths:glyph_stone | minecraft:chiseled_stone_bricks"],
+  "smooth": ["1 create:cut_andesite | minecraft:smooth_stone"],
+  "floor": ["3 minecraft:stone_bricks", "1 minecraft:cracked_stone_bricks", "1 minecraft:cobblestone"],
+  "paving": ["3 minecraft:cobblestone", "2 minecraft:stone_bricks", "1 minecraft:andesite"],
+  "paving_worn": ["3 minecraft:cobblestone", "1 minecraft:gravel", "1 minecraft:cracked_stone_bricks"],
+  "paving_mossy": ["3 minecraft:mossy_cobblestone", "1 minecraft:mossy_stone_bricks"]
+}

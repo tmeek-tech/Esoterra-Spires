@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "esoterra_spires:city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "esoterra_spires:city",
+    "salt": 1907443021,
+    "spacing": 160,
+    "separation": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "wall": ["8 create:cut_deepslate_bricks | minecraft:deepslate_bricks", "1 create:small_deepslate_bricks | minecraft:deepslate_bricks"],
+  "cracked": ["2 minecraft:cracked_deepslate_bricks", "2 create:cut_deepslate | minecraft:cobbled_deepslate"],
+  "mossy": ["3 create:cut_deepslate_bricks | minecraft:deepslate_bricks", "2 minecraft:mossy_cobblestone"],
+  "rough": ["4 create:cut_deepslate | minecraft:deepslate_bricks", "2 minecraft:deepslate", "1 minecraft:cobbled_deepslate"],
+  "rough_mossy": ["2 create:cut_deepslate | minecraft:deepslate_bricks", "3 minecraft:mossy_cobblestone"],
+  "base": ["2 minecraft:deepslate", "2 create:cut_deepslate | minecraft:deepslate_bricks", "1 minecraft:cobbled_deepslate"],
+  "trim": ["1 create:polished_cut_limestone | minecraft:polished_andesite"],
+  "column": "create:deepslate_pillar | minecraft:deepslate_bricks",
+  "carved": ["1 create:layered_deepslate | minecraft:deepslate_bricks"],
+  "sign": ["1 esoterra_depths:glyph_stone | minecraft:chiseled_stone_bricks"],
+  "smooth": ["1 create:cut_deepslate | minecraft:deepslate_bricks"],
+  "floor": ["3 create:polished_cut_deepslate | minecraft:deepslate_bricks", "2 minecraft:polished_deepslate"],
+  "paving": ["3 create:small_deepslate_bricks | minecraft:deepslate_bricks", "2 create:cut_deepslate_bricks | minecraft:deepslate_bricks"],
+  "paving_worn": ["2 create:cut_deepslate | minecraft:deepslate_bricks", "1 minecraft:deepslate"],
+  "paving_mossy": ["1 create:cut_deepslate | minecraft:deepslate_bricks", "2 minecraft:mossy_cobblestone"]
+}

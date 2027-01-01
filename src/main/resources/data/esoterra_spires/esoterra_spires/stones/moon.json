@@ -1,0 +1,16 @@
+{
+  "wall": ["8 create:cut_calcite_bricks | minecraft:quartz_bricks", "1 create:small_calcite_bricks | minecraft:quartz_bricks"],
+  "cracked": ["3 create:small_calcite_bricks | minecraft:quartz_bricks", "2 create:cut_calcite | minecraft:calcite"],
+  "mossy": ["2 create:cut_calcite_bricks | minecraft:quartz_bricks", "1 create:cut_diorite_bricks | minecraft:diorite"],
+  "rough": ["3 create:cut_calcite | minecraft:calcite", "2 minecraft:calcite"],
+  "base": ["3 minecraft:polished_blackstone_bricks", "1 minecraft:cracked_polished_blackstone_bricks"],
+  "trim": ["1 create:polished_cut_calcite | minecraft:smooth_quartz"],
+  "column": "create:calcite_pillar | minecraft:quartz_pillar",
+  "carved": ["1 create:layered_calcite | minecraft:chiseled_quartz_block"],
+  "sign": ["1 minecraft:chiseled_polished_blackstone"],
+  "smooth": ["1 create:cut_calcite | minecraft:smooth_quartz"],
+  "floor": ["4 minecraft:polished_blackstone_bricks", "1 minecraft:polished_blackstone"],
+  "floor_worn": ["2 minecraft:cracked_polished_blackstone_bricks", "1 minecraft:blackstone"],
+  "paving": ["4 minecraft:polished_blackstone_bricks", "1 minecraft:polished_blackstone"],
+  "paving_worn": ["2 minecraft:cracked_polished_blackstone_bricks", "2 minecraft:blackstone"]
+}

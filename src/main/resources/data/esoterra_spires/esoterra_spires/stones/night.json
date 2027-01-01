@@ -1,0 +1,14 @@
+{
+  "wall": ["6 minecraft:polished_blackstone_bricks", "1 minecraft:polished_blackstone"],
+  "cracked": ["1 minecraft:cracked_polished_blackstone_bricks"],
+  "mossy": ["2 minecraft:polished_blackstone_bricks", "1 minecraft:cracked_polished_blackstone_bricks"],
+  "rough": ["2 minecraft:cracked_polished_blackstone_bricks", "2 minecraft:blackstone"],
+  "base": ["2 minecraft:blackstone", "1 minecraft:polished_blackstone_bricks"],
+  "trim": ["1 create:polished_cut_calcite | minecraft:smooth_quartz"],
+  "column": "minecraft:polished_basalt",
+  "carved": ["1 minecraft:chiseled_polished_blackstone"],
+  "sign": ["1 minecraft:chiseled_polished_blackstone"],
+  "smooth": ["1 minecraft:polished_blackstone"],
+  "floor": ["4 minecraft:polished_blackstone_bricks", "1 minecraft:polished_blackstone"],
+  "floor_worn": ["2 minecraft:cracked_polished_blackstone_bricks", "1 minecraft:blackstone"]
+}

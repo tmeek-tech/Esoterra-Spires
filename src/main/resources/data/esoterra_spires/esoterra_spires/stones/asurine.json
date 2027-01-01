@@ -1,0 +1,14 @@
+{
+  "wall": ["5 create:cut_asurine_bricks | minecraft:deepslate_bricks", "1 create:small_asurine_bricks | minecraft:deepslate_tiles"],
+  "cracked": ["2 create:cut_asurine | minecraft:cracked_deepslate_bricks", "1 minecraft:cracked_deepslate_bricks"],
+  "mossy": ["2 create:cut_asurine_bricks | minecraft:deepslate_bricks", "1 create:cut_asurine | minecraft:cobbled_deepslate"],
+  "rough": ["2 create:cut_asurine | minecraft:cobbled_deepslate", "2 minecraft:cobbled_deepslate"],
+  "base": ["2 minecraft:cobbled_deepslate", "1 minecraft:polished_deepslate"],
+  "trim": ["1 create:polished_cut_deepslate | minecraft:polished_deepslate"],
+  "column": "create:asurine_pillar | minecraft:polished_deepslate",
+  "carved": ["1 create:layered_asurine | minecraft:chiseled_deepslate"],
+  "sign": ["1 minecraft:chiseled_deepslate"],
+  "smooth": ["1 create:polished_cut_asurine | minecraft:polished_deepslate"],
+  "floor": ["3 minecraft:deepslate_tiles", "1 create:cut_asurine | minecraft:deepslate_tiles"],
+  "floor_worn": ["2 minecraft:cracked_deepslate_tiles", "1 minecraft:cobbled_deepslate"]
+}

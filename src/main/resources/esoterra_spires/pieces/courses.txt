@@ -1,0 +1,16 @@
+// What crowns a wall
+
+face parapet_posts 0
+____
+Tiii
+
+face parapet_arches 0
+_____
+T[:]T
+
+face crenels 0
+#..#
+####
+
+face parapet_low 0
+T__.

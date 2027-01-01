@@ -1,0 +1,17 @@
+{
+  "wall": ["5 minecraft:cut_red_sandstone", "3 minecraft:smooth_red_sandstone", "1 minecraft:red_sandstone"],
+  "cracked": ["3 minecraft:red_sandstone", "1 minecraft:smooth_red_sandstone"],
+  "mossy": ["1 minecraft:red_sandstone"],
+  "rough": ["6 minecraft:red_sandstone", "1 minecraft:granite"],
+  "rough_mossy": ["1 minecraft:red_sandstone"],
+  "base": ["3 minecraft:red_sandstone", "1 minecraft:granite"],
+  "trim": ["1 create:polished_cut_limestone | minecraft:smooth_sandstone"],
+  "column": "create:limestone_pillar | minecraft:cut_red_sandstone",
+  "carved": ["1 minecraft:chiseled_red_sandstone"],
+  "sign": ["1 esoterra_depths:glyph_red_sandstone | minecraft:chiseled_red_sandstone"],
+  "smooth": ["1 minecraft:smooth_red_sandstone"],
+  "floor": ["2 minecraft:smooth_red_sandstone", "2 create:polished_cut_limestone | minecraft:smooth_sandstone"],
+  "paving": ["2 minecraft:cut_red_sandstone", "2 create:small_granite_bricks | minecraft:red_sandstone"],
+  "paving_worn": ["1 minecraft:red_sandstone"],
+  "paving_mossy": ["1 minecraft:red_sandstone"]
+}

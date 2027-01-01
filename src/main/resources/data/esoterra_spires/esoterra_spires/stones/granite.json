@@ -1,0 +1,17 @@
+{
+  "wall": ["8 create:cut_granite_bricks | minecraft:polished_granite", "1 create:small_granite_bricks | minecraft:polished_granite"],
+  "cracked": ["2 create:small_granite_bricks | minecraft:polished_granite", "2 create:cut_granite | minecraft:polished_granite"],
+  "mossy": ["3 create:cut_granite_bricks | minecraft:polished_granite"],
+  "rough": ["4 create:cut_granite | minecraft:polished_granite", "2 minecraft:granite", "1 minecraft:red_sandstone"],
+  "rough_mossy": ["2 create:cut_granite | minecraft:polished_granite"],
+  "base": ["2 minecraft:granite", "2 create:cut_granite | minecraft:polished_granite", "1 minecraft:red_sandstone"],
+  "trim": ["1 create:polished_cut_limestone | minecraft:smooth_sandstone"],
+  "column": "create:granite_pillar | minecraft:polished_granite",
+  "carved": ["1 create:layered_granite | minecraft:polished_granite"],
+  "sign": ["1 esoterra_depths:glyph_red_sandstone | minecraft:chiseled_red_sandstone"],
+  "smooth": ["1 create:cut_granite | minecraft:polished_granite"],
+  "floor": ["3 create:polished_cut_granite | minecraft:polished_granite", "2 create:polished_cut_limestone | minecraft:smooth_sandstone"],
+  "paving": ["3 create:small_granite_bricks | minecraft:polished_granite", "2 create:cut_granite_bricks | minecraft:polished_granite"],
+  "paving_worn": ["2 create:cut_granite | minecraft:polished_granite", "1 minecraft:granite"],
+  "paving_mossy": ["1 create:cut_granite | minecraft:polished_granite"]
+}

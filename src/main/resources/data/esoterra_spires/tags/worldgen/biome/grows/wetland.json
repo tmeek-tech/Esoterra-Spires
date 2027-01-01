@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    {"id": "esoterra_depths:cypress_swamp", "required": false},
+    {"id": "esoterra_depths:mistfens", "required": false},
+    {"id": "esoterra_depths:reed_marsh", "required": false},
+    {"id": "esoterra_depths:reed_banks", "required": false}
+  ]
+}

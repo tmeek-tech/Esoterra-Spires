@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.esoterra.spires.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "esoterra_spires.refmap.json",
+  "mixins": [
+    "BeardifierMixin",
+    "ChunkGeneratorMixin",
+    "ConfiguredFeatureMixin",
+    "StructureManagerAccessor",
+    "StructureMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

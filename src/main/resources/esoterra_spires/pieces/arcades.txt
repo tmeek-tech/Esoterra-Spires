@@ -1,0 +1,42 @@
+// Openings one walks through; set side by side their jambs make the piers
+
+face arch3 1 0 -1
+.---.  .TTT.  .TTT.
+.....  T[:]T  T[:]T
+.....  T:::T  T:::T
+.....  C:::C  C:::C
+.....  C:::C  C:::C
+.....  B:::B  B:::B
+
+face arch3_tall 1 0 -1
+.---.  .TOT.  .TTT.
+.....  T[:]T  T[:]T
+.....  T:::T  T:::T
+.....  C:::C  C:::C
+.....  C:::C  C:::C
+.....  C:::C  C:::C
+.....  B:::B  B:::B
+
+face arch5 1 0 -1
+.-----.  .TTOTT.  .TTTTT.
+.......  TT[:]TT  TT[:]TT
+.......  T[:::]T  T[:::]T
+.......  T:::::T  T:::::T
+.......  T:::::T  T:::::T
+.......  C:::::C  C:::::C
+.......  C:::::C  C:::::C
+.......  C:::::C  C:::::C
+.......  B:::::B  B:::::B
+
+// A row of columns under a beam
+
+face columns 1 0 -1
+....  ____  ....
+vvvv  TTTT  TTTT
+....  TOTT  TTTT
+....  T]:[  ....
+....  C:::  ....
+....  C:::  ....
+....  C:::  ....
+....  C:::  ....
+....  B:::  ....

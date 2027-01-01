@@ -1,0 +1,18 @@
+{
+  "great": {"reach": 1},
+  "houses": {"reach": 4, "reach_cut": 3, "asurine": 1},
+  "roofs": ["5 create:cut_asurine_bricks | minecraft:deepslate_tiles", "1 create:small_asurine_bricks | minecraft:deepslate_tiles"],
+  "bronze": ["1 create:polished_cut_asurine | minecraft:polished_deepslate"],
+  "bronze_post": ["1 create:polished_cut_asurine_wall | minecraft:polished_deepslate_wall"],
+  "slates": ["3 minecraft:deepslate_tiles", "1 minecraft:cracked_deepslate_tiles"],
+  "lamp": ["1 minecraft:sea_lantern"],
+  "lamp_out": ["1 minecraft:tinted_glass"],
+  "glass": ["1 minecraft:gray_stained_glass_pane", "1 minecraft:blue_stained_glass_pane"],
+  "gravel": ["2 minecraft:gravel", "1 minecraft:cobbled_deepslate"],
+  "moss": ["1 minecraft:cobbled_deepslate"],
+  "moss_face": ["1 esoterra_depths:blue_lichen | minecraft:glow_lichen"],
+  "creepers": ["esoterra_depths:thick_blue_lichen | minecraft:glow_lichen"],
+  "rock": ["1 minecraft:deepslate"],
+  "sculk": ["1 minecraft:sculk"],
+  "veins": ["1 minecraft:sculk_vein"]
+}

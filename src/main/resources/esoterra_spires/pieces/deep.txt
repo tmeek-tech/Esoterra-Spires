@@ -1,0 +1,109 @@
+// The cities below. First the ancient ones in the Blue Reaches: openings that close in steps under heavy lintels.
+
+face deep_slot 1 0 -1
+.-.  .O.  ...
+...  T:T  .:.
+...  T:T  .:.
+...  T:T  .:.
+._.  .T.  ...
+
+face deep_low 1 0 -1
+.-.  .T.  ...
+...  T:T  .:.
+...  T:T  .:.
+._.  .T.  ...
+
+face deep_window 1 0 -1
+-----  TOOOT  .....
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+.....  T%%%T  .:::.
+_____  BTTTB  .....
+
+face deep_corbel 1 0 -1
+..-..  ..T..  .....
+.v.v.  .T:T.  ..:..
+.....  T[:]T  .:::.
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+_____  TTTTT  .....
+
+face deep_twin 1 0 -1
+-----  TTOTT  .....
+.....  T:I:T  .:.:.
+.....  T:I:T  .:.:.
+.....  T:I:T  .:.:.
+_____  BTTTB  .....
+
+face deep_door 1 0 -1
+.---.  .TOT.  .....
+.v.v.  TT:TT  ..:..
+.....  T[:]T  .[:].
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+.....  B:::B  .:::.
+
+face deep_loggia 1 0 -1
+-----  TTTTT  TTTTT
+.....  T:I:T  .:.:.
+.....  T:I:T  .:::.
+.....  T:I:T  .:::.
+_____  B#T#B  .....
+
+// What dresses the walls that hold a terrace up, five rows of them
+
+face wall_blind 1 0
+-----  .....
+T...T  .[.].
+C...C  .....
+C...C  .....
+B...B  .....
+
+face wall_lamp 1 0 -1
+.-.  .O.  ...
+...  T:T  .#.
+...  TkT  .#.
+.v.  .T.  ...
+
+face wall_spout 1 0
+.-.  .O.
+.v.  .T.
+...  ...
+
+// And a doorway in one, to a cellar somebody dug behind it
+
+face wall_door 1 0 -1 -2 -3
+.---.  .TOT.  .....  .....  .....
+.....  T[:]T  .[:].  .[:].  .....
+.....  T:::T  .:::.  .:::.  .:::.
+.....  B:::B  .:::.  .:::.  .:::.
+
+// The gardens' cities: round heads and thin columns
+
+face garden_door 1 0 -1
+.---.  .TTT.  .....
+.v.v.  .T:T.  ..:..
+.....  T[:]T  .[:].
+.....  T:::T  .:::.
+.....  T:::T  .:::.
+.....  B:::B  .:::.
+
+face garden_window 1 0 -1
+.---.  .TOT.  .....
+.....  T[:]T  .[:].
+.....  T:::T  .:::.
+.....  T%%%T  .:::.
+.^^^.  TTTTT  .....
+
+face garden_moon 1 0 -1
+.---.  .TTT.  .....
+.....  T[:]T  .:::.
+.....  T:::T  .:::.
+.....  T(:)T  .:::.
+.^^^.  TTTTT  .....
+
+face garden_lamp 1 0 -1
+.-.  .T.  ...
+...  T:T  .#.
+...  T*T  .#.
+.v.  .T.  ...

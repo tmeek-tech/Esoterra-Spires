@@ -1,0 +1,107 @@
+{
+ "ambient.city.wind": {
+  "sounds": [
+   {
+    "name": "esoterra_spires:ambient/city/wind",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.city.rings": {
+  "subtitle": "subtitles.esoterra_spires.ambient.city.rings",
+  "sounds": [
+   {
+    "name": "esoterra_spires:ambient/city/ring1",
+    "stream": false,
+    "attenuation_distance": 64
+   },
+   {
+    "name": "esoterra_spires:ambient/city/ring2",
+    "stream": false,
+    "attenuation_distance": 64
+   },
+   {
+    "name": "esoterra_spires:ambient/city/ring3",
+    "stream": false,
+    "attenuation_distance": 64
+   },
+   {
+    "name": "esoterra_spires:ambient/city/ring4",
+    "stream": false,
+    "attenuation_distance": 64
+   },
+   {
+    "name": "esoterra_spires:ambient/city/ring5",
+    "stream": false,
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "ambient.city.glass": {
+  "subtitle": "subtitles.esoterra_spires.ambient.city.glass",
+  "sounds": [
+   {
+    "name": "esoterra_spires:ambient/city/glass1",
+    "stream": false,
+    "attenuation_distance": 64
+   },
+   {
+    "name": "esoterra_spires:ambient/city/glass2",
+    "stream": false,
+    "attenuation_distance": 64
+   },
+   {
+    "name": "esoterra_spires:ambient/city/glass3",
+    "stream": false,
+    "attenuation_distance": 64
+   },
+   {
+    "name": "esoterra_spires:ambient/city/glass4",
+    "stream": false,
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.sunback.ambient": {
+  "subtitle": "subtitles.esoterra_spires.entity.sunback.ambient",
+  "sounds": [
+   {
+    "name": "esoterra_spires:entity/sunback/rumble1",
+    "weight": 2,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "esoterra_spires:entity/sunback/rumble2",
+    "weight": 2,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "esoterra_spires:entity/sunback/rumble3",
+    "weight": 2,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "esoterra_spires:entity/sunback/sigh1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "esoterra_spires:entity/sunback/sigh2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.sunback.hurt": {
+  "subtitle": "subtitles.esoterra_spires.entity.sunback.hurt",
+  "sounds": [
+   "esoterra_spires:entity/sunback/hurt1",
+   "esoterra_spires:entity/sunback/hurt2",
+   "esoterra_spires:entity/sunback/hurt3"
+  ]
+ },
+ "entity.sunback.death": {
+  "subtitle": "subtitles.esoterra_spires.entity.sunback.death",
+  "sounds": [
+   "esoterra_spires:entity/sunback/death1"
+  ]
+ }
+}
