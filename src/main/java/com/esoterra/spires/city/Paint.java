@@ -59,6 +59,7 @@ public final class Paint {
         double[] w = c.wall(x, z);
         if (u == City.WILD) {
             if (w != null) wall(c, x, z, h, w, out);
+            else beyond(c, x, z, h, out);
             creep(c, x, z, h, w, out);
             return;
         }
@@ -186,6 +187,104 @@ public final class Paint {
         }
     }
 
+    // ================================================================================================ outside the walls
+
+    /** How far under its place in the plan the ground may lie and still bear what stands outside the walls. Deeper down is the floor of a hole that the plan knows nothing of. */
+    private static final int HOLE = 7;
+
+    /** One column of what lies outside the walls, but for the ruins there, which are buildings like others: old roads, the outer wall and the stones that came off it. */
+    private static void beyond(City c, int x, int z, int h, Sink out) {
+        // where a hole opened in the land, what stood there went down with it
+        if (h < c.land(x, z) - HOLE) return;
+        Outskirts o = c.outskirts();
+        int at = o.at(x, z), what = at & Outskirts.WHAT, up = o.up(x, z);
+        if (out.wet(x, h + 1, z)) return;
+        double u = Rand.unit(c.seed ^ 81, x, z);
+        switch (what) {
+            case Outskirts.ROAD, Outskirts.KERB -> {
+                // it went in stretches: here the stones lie as they were laid, there the turf has them
+                double gone = 0.5 + 0.66 * c.worn.rough(x / 8.0 + 211, z / 8.0 - 97), left = 0.16 + 0.0084 * up;
+                if (gone > left) {
+                    if (gone < left + 0.13 && u < 0.5) lay(c, out, x, h, z, of(u < 0.3 ? GRAVEL : EARTH));
+                    return;
+                }
+                if (u < 0.05 + 0.2 * (gone / left) * (1 - 0.01 * up)) return;
+                if (what == Outskirts.ROAD) lay(c, out, x, h, z, worn(of(PAVE), wear(c, x, 0, z, 82, 0.3)));
+                else {
+                    lay(c, out, x, h, z, worn(of(u < 0.6 ? TRIM : BASE), wear(c, x, 0, z, 83, 0.4)));
+                    if (up > 45 && gone < 0.55 * left && out.open(x, h + 1, z)) lay(c, out, x, h + 1, z, of(TRIM, SLAB));
+                }
+            }
+            case Outskirts.PATH -> {
+                if (u < 0.34) lay(c, out, x, h, z, of(GRAVEL));
+                else if (u < 0.56) lay(c, out, x, h, z, of(EARTH));
+                else if (u < 0.68) lay(c, out, x, h, z, worn(of(PAVE), u < 0.62 ? MOSSY : CRACKED));
+            }
+            case Outskirts.LINE -> lay(c, out, x, h, z, worn(of(u < 0.5 ? BASE : u < 0.8 ? CORE : RUBBLE), wear(c, x, 0, z, 84, 0.5)));
+            case Outskirts.STREWN -> strewn(c, x, z, h, up, out);
+            case Outskirts.FOOT -> {
+                lay(c, out, x, h, z, of(CORE));
+                lay(c, out, x, h + 1, z, worn(of(BASE, u < 0.3 ? SLAB : FULL), wear(c, x, h, z, 85, 0.5)));
+            }
+            case Outskirts.FACE, Outskirts.HEART, Outskirts.LOW -> outer(c, x, z, h, at, up, out);
+            default -> {}
+        }
+        if (what != Outskirts.FACE && what != Outskirts.HEART && what != Outskirts.RUIN) climb(c, o, x, z, h, out);
+    }
+
+    /** Stones that came off the outer wall, {@code half} half blocks deep. */
+    private static void strewn(City c, int x, int z, int h, int half, Sink out) {
+        for (int k = 0; k < half; k += 2) {
+            int y = h + 1 + k / 2;
+            boolean slab = half - k == 1, last = k + 2 >= half;
+            double n = Rand.unit(c.seed ^ 86, x / 2, z / 2), m = Rand.unit(c.seed ^ 87, x, y, z);
+            if (!out.open(x, y, z)) continue;
+            if (last && !slab && k > 0 && n < 0.34) lay(c, out, x, y, z, of(SOIL));
+            else lay(c, out, x, y, z, worn(slab ? of(m < 0.16 ? WALL : RUBBLE, SLAB) : last && m < 0.34 ? stair(RUBBLE, (int) (m * 400) & 3) : of(m < 0.1 ? TRIM : m < 0.22 ? WALL : m < 0.3 ? CORE : RUBBLE), m > 0.66 ? MOSSY : SOUND));
+        }
+    }
+
+    /** One column of the outer wall: lower than the city's own, rougher, and with more of its face gone. */
+    private static void outer(City c, int x, int z, int h, int at, int up, Sink out) {
+        int what = at & Outskirts.WHAT;
+        boolean low = what == Outskirts.LOW, face = what == Outskirts.FACE, outward = (at & Outskirts.OUTER) != 0, whole = (at & Outskirts.WALK) != 0;
+        int half = low ? 2 * h + up : up, top = Math.floorDiv(half, 2);
+        for (int k = h - 2; k <= Math.min(h, top); k++) lay(c, out, x, k, z, of(CORE));
+        for (int y = h + 1; y <= top; y++) {
+            double n = Rand.unit(c.seed ^ 88, x / 2, y / 2, z / 2), m = c.mantle.rough(x * 0.8, y, z * 0.8);
+            int part = y <= h + 2 && (face || low) ? n < 0.7 ? BASE : CORE : !face && !low ? CORE : n + 0.5 * m < 0.34 ? CORE : n + 0.5 * m < 0.46 ? RUBBLE : WALL;
+            // a course of longer stones, as high all along as the ground let them lay it
+            if (face && top - y == 3 && whole) part = TRIM;
+            if (whole && y == top && !face) part = FLOOR;
+            lay(c, out, x, y, z, worn(of(part), wear(c, x, y, z, 89, y < h + 4 ? 0.55 : 0.25)));
+        }
+        if (top <= h) {
+            lay(c, out, x, h, z, worn(of(BASE), wear(c, x, h, z, 89, 0.5)));
+            return;
+        }
+        if (whole && face) {
+            if (outward) {
+                lay(c, out, x, top + 1, z, worn(of(WALL), wear(c, x, top + 1, z, 89, 0.2)));
+                if ((at & Outskirts.MERLON) != 0) lay(c, out, x, top + 2, z, worn(of(WALL), wear(c, x, top + 2, z, 89, 0.2)));
+            } else lay(c, out, x, top + 1, z, of(WALL, SLAB));
+        } else if ((half & 1) != 0) lay(c, out, x, top + 1, z, worn(of(face || low ? WALL : CORE, SLAB), MOSSY));
+        else if (Rand.unit(c.seed ^ 90, x / 2, z / 2) < 0.3) lay(c, out, x, top + 1, z, of(MOSS, CARPET, 0));
+    }
+
+    /** Ivy on the faces of the outer wall, from its head down. */
+    private static void climb(City c, Outskirts o, int x, int z, int h, Sink out) {
+        if (c.dry(x, z)) return;
+        for (int q = 0; q < 4; q++) {
+            int nx = x + DX[q], nz = z + DZ[q], at = o.at(nx, nz);
+            if ((at & Outskirts.WHAT) != Outskirts.FACE) continue;
+            int head = Math.floorDiv(o.up(nx, nz), 2);
+            double g = 0.75 * c.drift.rough((x + z) / 6.0 + 50, (x - z) / 6.0) + 0.8 * (c.cover.lush(x, z) - 0.2) + 0.3 * (Rand.unit(c.seed ^ 25, x, z) - 0.5);
+            int len = (int) (g * 13 * (0.35 + 0.65 * Rand.unit(c.seed ^ 26, x, z)));
+            for (int k = head; k > head - len && k > h + 1 && out.open(x, k, z); k--) lay(c, out, x, k, z, of(IVY, FACES, 1 << q));
+            return;
+        }
+    }
+
     // ================================================================================================ the buildings
 
     /**
@@ -244,6 +343,7 @@ public final class Paint {
         Lot l = b.lot;
         int y0 = l.y;
         int ground = c.use(x, z) == City.WILD ? h : top(c, x, z);
+        if (l.outer && ground < y0 - HOLE) return;
         boolean in = b.covers(x, z), dry = c.dry(x, z), mossy = c.mossy(x, z);
         int first = Integer.MAX_VALUE;
         if (in) {
@@ -253,7 +353,7 @@ public final class Paint {
                 if (dry && part(code) == WATER) code = of(VOID);
                 if (code == 0 || grown(code) && !out.open(x, y, z) || part(code) == LILY && dry) continue;
                 lay(c, out, x, y, z, tinted(code, l.tint));
-                if (first == Integer.MAX_VALUE && stone(code)) first = y;
+                if (first == Integer.MAX_VALUE && (stone(code) || l.outer && whole(code))) first = y;
             }
             // footing under what would stand on air
             if (first != Integer.MAX_VALUE && first <= y0 + 1 && first > ground + 1) for (int y = first - 1; y > ground; y--) {
@@ -261,6 +361,7 @@ public final class Paint {
                 lay(c, out, x, y, z, tinted(worn(of(n < -0.2 ? RUBBLE : n < 0.2 ? CORE : BASE), Rand.unit(c.seed ^ 31, x, y, z) < 0.4 ? MOSSY : SOUND), l.tint));
             }
         }
+        if (b.lies != null && in) lies(c, b, x, z, h, out);
         int heap = b.heap(x, z);
         if (heap <= 0) return;
         int base = heapFoot(c, b, x, z, h);
@@ -279,6 +380,28 @@ public final class Paint {
             if (!out.open(x, y, z)) continue;
             lay(c, out, x, y, z, tinted(code, l.tint));
         }
+    }
+
+    /** Lays what lies about a ruin outside the walls in a column: each stone on the ground there, or on the floor if the ruin has one. */
+    private static void lies(City c, Lot.Built b, int x, int z, int h, Sink out) {
+        Lot l = b.lot;
+        int base = heapFoot(c, b, x, z, h);
+        if (b.at(x, l.y + 1, z) != 0 || b.at(x, l.y + 2, z) != 0 || out.wet(x, base + 1, z)) return;
+        boolean any = false;
+        for (int r = b.lies.lo; r <= b.lies.hi; r++) {
+            int code = b.lies.get(x - l.x0, r, z - l.z0);
+            if (code == 0 || r > 0 && part(code) != VOID && !out.open(x, base + r, z)) continue;
+            any = true;
+            lay(c, out, x, base + r, z, tinted(code, l.tint));
+        }
+        if (any || b.at(x, l.y, z) != 0) return;
+        // where a land has sand, the wind has laid some of it against whatever stands
+        double sand = c.veil.buries() ? c.cover.sand(x, z) : 0;
+        if (sand < 0.2 || c.mantle.sand(x + 0.5, z + 0.5) >= THIN || !out.open(x, base + 1, z)) return;
+        int by = 0;
+        for (int q = 0; q < 4; q++) if (stone(b.at(x + DX[q], base + 1, z + DZ[q])) || stone(b.lies.get(x + DX[q] - l.x0, 1, z + DZ[q] - l.z0))) by++;
+        int thin = by == 0 ? 0 : (int) Math.round(sand * (2.5 + 4 * c.mantle.rough(x, 5, z) + by));
+        if (thin > 0) lay(c, out, x, base + 1, z, of(DRIFT, LAYER, Math.min(7, thin)));
     }
 
     // ================================================================================================ what laid itself over it all

@@ -97,15 +97,18 @@ public final class LookPlan {
         Scene s = new Scene(dress, 2 * half, 2 * half, y0, Math.min(300, (int) c.level(cx, cz) + 165) - y0);
         int stone = s.block("minecraft:stone"), sand = s.block("minecraft:sand"), water = s.block("minecraft:water");
         boolean dry = dress.veil.buries();
+        // the land's top block, column by column, as the game would find it there
+        int[] tops = new int[4 * half * half];
         for (int x = 0; x < 2 * half; x++)
             for (int z = 0; z < 2 * half; z++) {
                 int wx = ox + x, wz = oz + z;
                 double raw = land.at(wx + 0.5, wz + 0.5), hold = Math.abs(wx - cx) > c.radius + 40 || Math.abs(wz - cz) > c.radius + 40 ? 0 : c.hold(wx, wz);
                 int h = (int) Math.round(hold > 0 ? raw + (c.drawn(wx, wz) - raw) * hold : raw);
+                tops[x * 2 * half + z] = h;
                 for (int y = y0; y <= h; y++) s.set(x, y, z, h < land.sea ? sand : y == h ? dress.turf(wx, wz) : y > h - 4 ? dress.earth(wx, y, wz) : stone);
                 for (int y = h + 1; y < land.sea; y++) s.set(x, y, z, water);
                 // woods outside, so the city has something to stand beside
-                if (hold < 0.4 && h > land.sea && !dry) {
+                if (hold < 0.4 && h > land.sea && !dry && !c.ruined(wx - 2, wz - 2, wx + 2, wz + 2)) {
                     String b = land.biome(wx, wz);
                     double w = b.contains("forest") || b.contains("wood") || b.contains("taiga") || b.contains("jungle") || b.contains("dell") ? 0.016 : b.contains("plains") || b.contains("prairie") || b.contains("heath") ? 0.0012 : 0.004;
                     if (Rand.unit(77, wx, wz) < w) tree(s, x, h, z, Rand.unit(78, wx, wz) < 0.3 ? 2 : 1, 5);
@@ -125,11 +128,8 @@ public final class LookPlan {
             public boolean firm(int x, int y, int z) { return s.firm(x - ox, y, z - oz); }
         };
         t = System.nanoTime();
-        int reach = Math.min(half - 2, c.radius + 34);
-        for (int x = cx - reach; x <= cx + reach; x++) for (int z = cz - reach; z <= cz + reach; z++) {
-            double raw = land.at(x + 0.5, z + 0.5), hold = c.hold(x, z);
-            Paint.ground(c, x, z, (int) Math.round(raw + (c.drawn(x, z) - raw) * hold), out);
-        }
+        int reach = Math.min(half - 2, Outskirts.REACH);
+        for (int x = cx - reach; x <= cx + reach; x++) for (int z = cz - reach; z <= cz + reach; z++) Paint.ground(c, x, z, tops[(x - ox) * 2 * half + z - oz], out);
         long tg = System.nanoTime() - t, tb = 0, slow = 0, cells = 0;
         int[] top = new int[4 * half * half];
         for (Lot l : c.lots) {
@@ -141,13 +141,14 @@ public final class LookPlan {
             tb += q;
             slow = Math.max(slow, q);
             for (int x = l.x0 - Age.MARGIN; x < l.x0 + l.w + Age.MARGIN; x++) for (int z = l.z0 - Age.MARGIN; z < l.z0 + l.d + Age.MARGIN; z++) {
-                Paint.building(c, b, x, z, (int) Math.round(c.land(x, z)), out);
-                if (x >= ox && z >= oz && x < ox + 2 * half && z < oz + 2 * half) top[(x - ox) * 2 * half + z - oz] = Math.max(top[(x - ox) * 2 * half + z - oz], b.hi());
+                if (x < ox || z < oz || x >= ox + 2 * half || z >= oz + 2 * half) continue;
+                Paint.building(c, b, x, z, tops[(x - ox) * 2 * half + z - oz], out);
+                top[(x - ox) * 2 * half + z - oz] = Math.max(top[(x - ox) * 2 * half + z - oz], b.hi());
             }
         }
         t = System.nanoTime();
         for (int x = cx - reach; x <= cx + reach; x++) for (int z = cz - reach; z <= cz + reach; z++) {
-            int h = (int) Math.round(c.land(x, z));
+            int h = tops[(x - ox) * 2 * half + z - oz];
             Paint.veil(c, x, z, h, Math.max(h + 14, top[(x - ox) * 2 * half + z - oz]), out);
         }
         for (City.Tree q : c.trees) if (Math.abs(q.x() - cx) < reach && Math.abs(q.z() - cz) < reach && !dry) tree(s, q.x() - ox, q.y(), q.z() - oz, q.size(), 5);
@@ -161,12 +162,17 @@ public final class LookPlan {
             w.append(q.use()).append(' ').append(x - ox + 0.5).append(' ').append(y + 2.7).append(' ').append(z - oz + 0.5).append(' ').append(q.x()[e] - ox + 0.5).append(' ').append(q.y()[e] + 6).append(' ').append(q.z()[e] - oz + 0.5).append('\n');
         }
         java.nio.file.Files.writeString(Path.of(a[1] + ".eyes"), w.toString());
+        // and what stands outside the walls, and where
+        w.setLength(0);
+        for (Lot l : c.lots) if (l.outer) w.append(l.kind == Lot.Kind.REMAIN ? Remains.shape(l.a).name() : l.thing == null ? l.kind.name() : l.thing).append(' ').append(l.x0 + l.w / 2 - ox).append(' ').append(l.y).append(' ').append(l.z0 + l.d / 2 - oz)
+                .append(" turn ").append(l.turn).append(" size ").append(l.w).append(' ').append(l.d).append('\n');
+        java.nio.file.Files.writeString(Path.of(a[1] + ".ruins"), w.toString());
         System.out.println("middle " + half + " " + (int) c.level(cx, cz) + " " + half + ", from " + ox + " " + oz);
     }
 
     /** The plan from above. */
     static void map(City c, File f) throws Exception {
-        int n = c.radius + 40;
+        int n = Outskirts.REACH + 6;
         BufferedImage im = new BufferedImage(2 * n, 2 * n, BufferedImage.TYPE_INT_RGB);
         int[] col = {0x6f8f56, 0xf0e4c0, 0xe2d6b0, 0xd2c49c, 0xf6ecd0, 0x86b060, 0x9a917c, 0xc9b79a, 0xffffff, 0x5a8fd0, 0x54503f};
         for (int x = -n; x < n; x++) for (int z = -n; z < n; z++) {
@@ -174,6 +180,9 @@ public final class LookPlan {
             double sh = 1 + 0.12 * (c.level(wx, wz) - c.level(wx + 1, wz + 1));
             if (c.survey.wet(wx, wz) && u == 0) k = 0x3f6fb0;
             if (c.wall(wx, wz) != null) k = 0x5c5346;
+            // what lies outside the walls
+            int o = c.outskirts().at(wx, wz) & Outskirts.WHAT;
+            if (u == 0 && o != Outskirts.NONE && o != Outskirts.RUIN) k = new int[]{0, 0xd8cba4, 0xb9ab84, 0x9c9a62, 0x8d8a78, 0x8f8f86, 0x6a6a60, 0x3f3a33, 0x5a544a, 0x77705f}[o];
             int r = (int) Math.min(255, (k >> 16 & 255) * sh), g = (int) Math.min(255, (k >> 8 & 255) * sh), b = (int) Math.min(255, (k & 255) * sh);
             im.setRGB(x + n, z + n, r << 16 | g << 8 | b);
         }
@@ -187,6 +196,13 @@ public final class LookPlan {
                 case HOUSE -> new java.awt.Color(java.awt.Color.HSBtoRGB(0.06f + 0.012f * l.tint, 0.28f, 0.42f + 0.07f * Math.min(7, l.house.storeys))).getRGB();
                 case AQUEDUCT -> 0x3f9fb0;
                 case SPAN -> 0xd03030;
+                case REMAIN -> switch (Remains.shape(l.a).sort) {
+                    case TRACE -> 0x4c5a3a;
+                    case WALL -> 0x7a4a2a;
+                    case SHELL -> 0xa03a28;
+                    case WAYSIDE -> 0x4a3f6a;
+                    case WORK -> 0x2f2a24;
+                };
                 default -> 0x3a3a3a;
             };
             for (int x = l.x0 + pad; x < l.x0 + l.w - pad; x++) for (int z = l.z0 + pad; z < l.z0 + l.d - pad; z++) {

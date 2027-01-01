@@ -4,7 +4,9 @@ package com.esoterra.spires.city;
 public final class Lot {
     public enum Kind {
         RINGS, DOME, MOUNT, BELFRY, TIERS, RAMP, TERRACES, TWINS, NEEDLE, NAVE, TEMPLE, ROTUNDA, THEATRE, BATHS, HOUSE, PALACE, GATE, WATCH, AQUEDUCT, PILLAR, FIGURE, COLONNADE, SPAN,
-        THING
+        THING,
+        /** One of the ruins outside the walls ({@link Remains}): a is its shape, b and c are that shape's measures. */
+        REMAIN
     }
 
     public final Kind kind;
@@ -23,6 +25,8 @@ public final class Lot {
     int tint;
     /** What the plan knows of it, if it is a house. */
     House house;
+    /** Whether it stands outside the walls ({@link Outskirts}), on the land as that is. */
+    boolean outer;
 
     Lot(Kind kind, int x0, int z0, int w, int d, int y, int turn, long seed, Age.Fate fate, int a, int b, int c, String thing) {
         this.kind = kind;
@@ -67,16 +71,25 @@ public final class Lot {
             case COLONNADE -> Works.colonnade(a, b);
             case SPAN -> Works.span(r, a, b, c);
             case THING -> Pieces.thing(thing).copy();
+            case REMAIN -> Remains.draw(r, Remains.shape(a), b, c).stands();
         };
     }
 
     /** The building as it stands now, turned as it lies, and the heaps round it. */
     public Built build() {
         Rand r = new Rand(seed);
+        if (kind == Kind.REMAIN) {
+            Remains.Two t = Remains.draw(r.fork(1), Remains.shape(a), b, c);
+            Age.Ruin q = Age.ruin(t.stands().turn(turn), r.fork(2), fate, null);
+            return new Built(this, q.v(), q.heap(), q.margin(), Remains.weather(t.lies(), r.fork(3), fate).turn(turn).trim());
+        }
         Vox v = kind == Kind.HOUSE ? Houses.draw(r.fork(1), house) : draw(kind, r.fork(1), a, b, c, thing).turn(turn);
         Age.Ruin q = Age.ruin(v, r.fork(2), fate, house);
-        return new Built(this, q.v(), q.heap(), q.margin());
+        return new Built(this, q.v(), q.heap(), q.margin(), null);
     }
+
+    /** Whether it stands outside the walls, on the land as that is. */
+    public boolean outer() { return outer; }
 
     /** Something leans on its walls up to a row over its floor: they still stand that high. */
     void braced(int row) {
@@ -94,16 +107,19 @@ public final class Lot {
         final Vox v;
         final byte[] heap;
         final int margin;
+        /** What lies about it, each stone on its own column's ground: row 0 is the top block of that. Null where nothing does. */
+        final Vox lies;
 
-        Built(Lot lot, Vox v, byte[] heap, int margin) {
+        Built(Lot lot, Vox v, byte[] heap, int margin, Vox lies) {
             this.lot = lot;
             this.v = v;
             this.heap = heap;
             this.margin = margin;
+            this.lies = lies;
         }
 
         /** How many blocks it takes to remember it. */
-        public int size() { return v.a.length; }
+        public int size() { return v.a.length + (lies == null ? 0 : lies.a.length); }
 
         public int lo() { return lot.y + v.lo; }
 

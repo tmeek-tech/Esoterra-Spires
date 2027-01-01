@@ -24,7 +24,10 @@ public final class DevLand {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("spires").requires(s -> s.hasPermission(2)).then(Commands.literal("cities").executes(c -> cities(c.getSource(), 1))
                 .then(Commands.argument("cells", IntegerArgumentType.integer(0, 12)).executes(c -> cities(c.getSource(), IntegerArgumentType.getInteger(c, "cells")))))
-                .then(Commands.literal("dev").then(Commands.literal("grows").executes(c -> grows(c.getSource()))).then(Commands.literal("land")
+                .then(Commands.literal("dev").then(Commands.literal("grows").executes(c -> grows(c.getSource()))).then(Commands.literal("ruins")
+                .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
+                        .then(Commands.argument("file", StringArgumentType.word()).executes(c -> ruins(c.getSource(), IntegerArgumentType.getInteger(c, "x"),
+                                IntegerArgumentType.getInteger(c, "z"), StringArgumentType.getString(c, "file"))))))).then(Commands.literal("land")
                 .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer())
                         .then(Commands.argument("size", IntegerArgumentType.integer(1)).then(Commands.argument("step", IntegerArgumentType.integer(1))
                                 .then(Commands.argument("file", StringArgumentType.word()).executes(c -> dump(c.getSource(), IntegerArgumentType.getInteger(c, "x"),
@@ -75,6 +78,24 @@ public final class DevLand {
         }
         src.sendSuccess(() -> Component.literal(all.size() + " biomes"), true);
         return all.size();
+    }
+
+    /** Writes down what stands outside the walls of the city whose cell a place lies in, into a file beside the server. */
+    private static int ruins(CommandSourceStack src, int x, int z, String file) {
+        Cities.World w = Cities.world(src.getLevel());
+        Cities.Cell c = w == null ? null : w.cell(x >> 4, z >> 4);
+        if (c == null || c.found == null) {
+            src.sendFailure(Component.translatable("commands.esoterra_spires.cities.none"));
+            return 0;
+        }
+        try {
+            Files.writeString(Path.of(file + ".ruins"), c.city().ruins());
+        } catch (java.io.IOException e) {
+            src.sendFailure(Component.literal(e.toString()));
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal(file + ": the city at " + c.found.x() + " " + c.found.z()), true);
+        return 1;
     }
 
     private static int dump(CommandSourceStack src, int x0, int z0, int size, int step, String file) {

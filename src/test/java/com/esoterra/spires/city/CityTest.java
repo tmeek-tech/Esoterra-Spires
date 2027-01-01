@@ -223,7 +223,7 @@ class CityTest {
     }
 
     /** Takes the blocks of a square of a city, on land that is whole up to its top block. */
-    private static final class Pad implements Paint.Sink {
+    static final class Pad implements Paint.Sink {
         final int x0, z0, n;
         final Map<Long, Integer> at = new HashMap<>();
         final City c;

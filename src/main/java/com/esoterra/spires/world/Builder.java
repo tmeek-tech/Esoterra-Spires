@@ -167,7 +167,7 @@ final class Builder {
             int x = x0 + (i >> 4), z = z0 + (i & 15);
             BlockState own = Soil.own(here.getBlockState(p.set(x, h[i], z)), here.getBlockState(p.set(x, h[i] + 1, z)));
             out.turf[i] = own == null ? pal.turf(x, z) : own;
-            if (c.use(x, z) != City.WILD || c.sandy(x, z)) sweep(level, here, x, z, h[i], p);
+            if (c.use(x, z) != City.WILD || c.sandy(x, z) || c.beyond(x, z, x, z)) sweep(level, here, x, z, h[i], p);
             Paint.ground(c, x, z, h[i], out);
             // the city's own wall stands no higher than this
             top[i] = h[i] + 15;

@@ -54,7 +54,8 @@ public final class CityStructure extends Structure {
             lo = Math.min(lo, y);
             hi = Math.max(hi, y);
         }
-        for (Lot l : c.lots) if (l.touches(x0, z0, x1, z1)) {
+        // the ruins outside the walls are left out: they belong to the land and its nights
+        for (Lot l : c.lots) if (!l.outer() && l.touches(x0, z0, x1, z1)) {
             any = true;
             lo = Math.min(lo, l.y - 8);
             hi = Math.max(hi, l.y + 150);

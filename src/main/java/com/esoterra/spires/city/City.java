@@ -65,8 +65,11 @@ public final class City {
     private short[] own;
     private int terrace;
     private Rect citadel;
-    private final List<int[]> gates = new ArrayList<>();
+    /** Where the ways out meet the wall, and on which side each lies. */
+    final List<int[]> gates = new ArrayList<>();
     private Ways ways;
+    /** What lies outside the walls, on the land as that is. */
+    private Outskirts outskirts;
 
     /** Plans a city round a place; null where the land has no room for one. */
     public static City plan(long seed, int cx, int cz, int size, double lush, Veil veil, Land land) {
@@ -110,6 +113,8 @@ public final class City {
         this.axis = best;
         if (fits) lay();
         this.own = null;
+        // last of all, and with nothing of it asked for by what was laid before
+        if (fits) this.outskirts = new Outskirts(this, land);
     }
 
     // ================================================================================================ the limits
@@ -548,7 +553,7 @@ public final class City {
 
     // ------------------------------------------------------------------------------------------------ the aqueduct
 
-    private Rect water;
+    Rect water;
 
     /** A line of tall arches from the hills to the citadel's cistern, over the houses' heads. None where the land gives it no way. */
     private void aqueduct() {
@@ -992,7 +997,7 @@ public final class City {
     private int at(int x, int z) { return on(x, z) ? own[g(x, z)] - 1 : -1; }
 
     /** Which of the land's stones a house is built of, 1 to 8: mostly its quarter's, sometimes its own. */
-    private int tint(int kin, double x, double z) {
+    int tint(int kin, double x, double z) {
         double q = 0.5 + 0.5 * drift.at(x / 38 + 70, z / 38 - 20), u = Rand.unit(Rand.hash(seed, kin, 0x74696E74L));
         return 1 + (int) Math.max(0, Math.min(7, 8 * (0.55 * u + 0.45 * Math.max(0, Math.min(1, q)))));
     }
@@ -1237,7 +1242,7 @@ public final class City {
         return addAt(k, x, z, w, d, (int) Math.round(m + (hi - m) * 0.25), t, f, a, b, c, thing);
     }
 
-    private Lot addAt(Lot.Kind k, int x, int z, int w, int d, int y, int t, Age.Fate f, int a, int b, int c, String thing) {
+    Lot addAt(Lot.Kind k, int x, int z, int w, int d, int y, int t, Age.Fate f, int a, int b, int c, String thing) {
         Lot l = new Lot(k, x, z, w, d, y, t, Rand.hash(seed, lots.size(), 0x107L), f, a, b, c, thing);
         lots.add(l);
         return l;
@@ -1407,11 +1412,26 @@ public final class City {
         byte u = use(x, z);
         if (u == WILD) {
             for (int q = 0; q < 4; q++) if (wall(x + 2 * Part.DX[q], z + 2 * Part.DZ[q]) != null) return false;
-            return wall(x, z) == null && clear(x, z);
+            return wall(x, z) == null && clear(x, z) && !road(x, z);
         }
         double p = u == YARD ? 0.7 : u == SQUARE ? 0.18 : u == LANE ? 0.06 : u == STREET ? 0.08 : 0;
         return Rand.unit(seed ^ 0x526F6F74, Math.floorDiv(x, 5), Math.floorDiv(z, 5)) < p && open(x, z, u == YARD || low ? 1 : 2) && clear(x, z);
     }
+
+    /** What lies outside the walls. */
+    Outskirts outskirts() { return outskirts; }
+
+    /** Whether anything of what lies outside the walls is in a square of land, be it no more than a path. */
+    public boolean beyond(int ax, int az, int bx, int bz) { return outskirts.any(ax, az, bx, bz); }
+
+    /** Whether stones of what lies outside the walls are in a square of land: a ruin, a piece of the outer wall, what came off it. */
+    public boolean ruined(int ax, int az, int bx, int bz) { return outskirts.stones(ax, az, bx, bz); }
+
+    /** What lies outside the walls and where, line by line. */
+    public String ruins() { return outskirts.list(); }
+
+    /** Whether one of the old roads outside the walls runs over a column. */
+    public boolean road(int x, int z) { return (outskirts.at(x, z) & Outskirts.WHAT) == Outskirts.ROAD; }
 
     /** Whether nothing that people set up out of doors stands at a column: no well, no column, no figure, no arch. */
     private boolean clear(int x, int z) {
@@ -1479,6 +1499,7 @@ public final class City {
             }
             case COLONNADE -> new int[]{(a - 1) * 5 + 3, 3};
             case SPAN -> new int[]{a + 2, b + 2};
+            case REMAIN -> Remains.size(Remains.shape(a), b, c);
             case HOUSE, THING -> new int[]{0, 0};
         };
     }

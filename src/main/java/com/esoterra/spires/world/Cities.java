@@ -43,7 +43,7 @@ import java.util.concurrent.FutureTask;
 public final class Cities {
     private Cities() {}
 
-    /** How far from its middle a city may touch the land: its size, the ground it draws after it and the aqueduct beyond its wall. */
+    /** How far from its middle a city may touch the land: its size, the ground it draws after it, and the aqueduct and the older ruins beyond its wall. */
     public static final int REACH = 340;
     /** The chunks one structure start answers for, a side: the game looks for starts no farther than eight chunks off. */
     static final int TILE = 16;
@@ -426,8 +426,8 @@ public final class Cities {
         Cell c = w.near(x + 8, z + 8, REACH);
         if (c == null) return null;
         City city = c.city();
-        // the ground gives way to the land's over some thirty blocks outside the limits; the aqueduct runs on past that
-        if (city.outside(x + 8, z + 8) < 60) return c;
+        // the ground gives way to the land's over some thirty blocks outside the limits; the aqueduct and the ruins out there go on past that
+        if (city.outside(x + 8, z + 8) < 60 || city.beyond(x - 1, z - 1, x + 16, z + 16)) return c;
         for (Lot l : city.lots) if (l.touches(x, z, x + 15, z + 15)) return c;
         return null;
     }
