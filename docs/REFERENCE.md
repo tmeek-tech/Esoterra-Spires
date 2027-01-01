@@ -194,9 +194,12 @@ installed costs nothing. A land file that cannot be used is reported in the log,
 - **Boulders, lakes, fallen logs, cave mouths** and whatever else a biome sets on the ground (`world/KeepOut`), and its
   trees and bamboo except where they have room and light. Anything deeper than 14 blocks under the streets is left alone, and so is
   what players grow with saplings and bone meal.
+- **Outside the walls** the same things come where they like, but not on the ruins there: no tree within two blocks of a stone or
+  on an old road, no bush within one, no boulder, pool or fallen log in a chunk with ruins in it or close beside it. What dresses the mouths
+  of caves is let be.
 - **Not** what only lays another top on the land: Depths' bare rock, scree, pavement, salt, thin sand and patches of soil go
   on up to the walls. With a Depths older than 0.50.7 these stay out, a chunk at a time, some 22 blocks before them.
-- **Other structures** of the surface (villages, pyramids, portals, Depths' ruin towns) within some 90 blocks of the
+- **Other structures** of the surface (villages, pyramids, portals, Depths' ruin towns) that would start within 170 blocks of the
   walls, badlands mineshafts too; pillager outposts and mansions within 260.
 - **Monsters** born of the dark, by night's own spawning, a patrol, reinforcements or a phantom's sky, from any mod, in the
   cities on the land and in those below; there also those that Depths sets down by itself. Spawners, eggs and commands
@@ -211,6 +214,7 @@ installed costs nothing. A land file that cannot be used is reported in the log,
 | `/locate structure esoterra_spires:gardens_city` | the nearest city of the Deep Gardens. The first time it takes some seconds, for Depths has to work out its ways down first |
 | `/spires cities [cells]` | every city within that many cells (operators), with its land and its stones |
 | `/spires dev grows` | writes what cities would grow in every biome of the world |
+| `/spires dev ruins <x> <z> <file>` | writes down every ruin, every piece of the older wall and every stretch of road outside the walls of the city whose cell that place lies in |
 | `/spires dev land <x> <z> <size> <step> <file>` | writes a stretch of land for the offline look |
 
 ## Worlds from version 0.1.0
@@ -258,6 +262,34 @@ them into it.
    that would stand half a block or more under them gets a whole block of sand under it instead of a hole, and beside a
    cactus, which breaks where anything firm lies against it, there are none.
 
+### Outside the walls
+
+What lies out there is planned by `Outskirts`, last of all and by chances of its own, and nothing in the city asks after it: a city is
+block for block the same with it and without. Nothing of it is nearer to the walls than twelve blocks but the roads, and nothing
+farther from the city's middle than 336, a little less than what a city answers for. The land keeps its shape.
+
+1. **The older wall** runs 54 blocks outside the city's own, never nearer than 38, straight from one corner to the next with a corner
+   every fifty blocks or so, and a gate wherever one of the city's roads goes out. Where it would stand in water, on a cliff, in a land of
+   another kind, or over or under everything round it, there never was any. At the gates and at three corners in four something
+   is left: a stump of a tower, or a tower, and some wall to either side of it that falls away to rubble; between them, now and then, a length
+   by itself. `Ring.column` says for each column near the line what it holds: the wall's face or its heart and the row it
+   ends at, a piece no higher than a man, its foot, the stones that came off it, or only those it stood on. At least one piece
+   of it is always as high as it was, nine rows with a walk and battlements.
+2. **The roads** run on from the city's gates through the outer ones and some thirty blocks past them, less and less of them as they go. Beside them
+   stand tombs, steles, milestones and tomb houses, and two figures before the greatest gate.
+3. **The pockets.** One by every road, more in every quarter, and then one in each of the widest gaps that are left, until there is
+   none wider than some fifty blocks. Each is a shell or a wall that shows from afar with four to seven ruins round it, nearly all of them
+   of the kind one steps over, most of one family's stone. Some two dozen more lie by themselves. Paths, mostly lost, go from the
+   pockets to the roads.
+
+`Remains` has the drawings, 22 shapes of every size, each drawn as it lies now and in two layers: what *stands*, on a level floor, and what
+*lies*, every stone of it on its own column's ground, so that a house's outline follows a slope. `Age` then goes over the first as over
+any building. A ruin is set down only where the land is dry, of the city's own kind and level enough for its shape
+(`Outskirts.put`). In game they are lots like the city's buildings (`Lot.outer`), and the wall and the roads are laid with the ground
+(`Paint.beyond`). The plan knows nothing of caves, so where one has broken through to the surface the ground lies far under its place in the plan;
+nothing is laid in such a column (`Paint.HOLE`), and a road or a house ends at the edge. The structure of the city does not count
+any of them (`CityStructure`), so its rule about monsters ends where it did.
+
 ### Those below
 
 `Deep` is one drawing for a whole city (`Vox`, with its own way of turning). `Reaches` and `Gardens` draw in it, ground and halls first;
@@ -301,13 +333,16 @@ top block of a column (`fine`), so that the city's sand goes on at the very heig
   and in nobody else's ground, every street can be walked to, spans rest on two houses, no timber anywhere, a city stops
   where another kind of land begins and none stands across two, deserts lie under sand, one plant climbs its walls and not
   two, nothing grows in a city that the land has not, no land is touched beyond its edge, and every land finds its blocks
-  with all of the other mods or none. Of the cities below (`DeepTest`): one comes from the gate to the portal unheard, a good part
+  with all of the other mods or none. Of what lies outside the walls (`OutskirtsTest`): the city comes first and is not touched by it, it keeps to
+  dry, level ground and out of the roads, there are ruins on every side and of every shape, the older wall stands in pieces, some of them high, and
+  never as a ring, no stone hangs in the air, and nothing is built down into a hole. Of the cities below (`DeepTest`): one comes from the gate to the portal unheard, a good part
   of the city is the sculk's and its shriekers can be woken, the portal has its room, one gets to every level, every chest and
   every den of a Gardens city, and from no place in one sees a tenth of it. Of the lizard (`SunbackBodyTest`): it has six feet, they
   stand on the ground and do not slide.
 - `src/preview` and `tools/look` look at the cities without the game (never in the jar); `tools/look/look.sh` runs them.
   `LookPlan` lays a city on a stretch of land written out by `/spires dev land <x> <z> <size> <step> <file>`, `Check`
-  plans many and looks for drawings that do not fit their lots and stones that hang in the air. `render.c` draws what
+  plans many and looks for drawings that do not fit their lots and stones that hang in the air, `LookRemains` lays the ruins outside
+  the walls out in rows, a shape to a row. `render.c` draws what
   they write with the real blocks, as `blocks.py` finds them in the unpacked jars of the game and the mods, and
   `world.py` turns a real world's region files into the same. `LookDeep reaches|gardens OUT seed x y z turn [rock file]` does
   it for the cities below; with `LOOK_CAVE` set `render` draws by the light of the blocks alone.

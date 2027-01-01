@@ -29,8 +29,9 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * What the wild may not do inside a city while the world is made. Grass, flowers, ferns, mushrooms and fallen leaves come up in the streets as they do
  * anywhere in that land, beside those that the city has there itself, and its trees take root in the courts, in the squares and in the middle of a lane here
- * and there. Its boulders, lakes and landslips stay outside the walls, and so do villages and other people's ruins. What lies deep in the ground is no
- * business of the city's.
+ * and there. Its boulders, lakes and landslips stay outside the walls, and so do villages and other people's ruins. Farther out, among what is left of the
+ * older wall and of the people who lived there, the wild has its way but for the stones themselves: no tree comes up through them and no boulder lies on
+ * them. What lies deep in the ground is no business of the city's.
  */
 public final class KeepOut {
     private KeepOut() {}
@@ -40,8 +41,10 @@ public final class KeepOut {
         FREE,
         /** Kept out of the city's ground, by where it would stand. */
         BY_PLACE,
-        /** Works a whole chunk's ground at once: kept out of every chunk of a city. */
+        /** Works a whole chunk's ground at once, or is too big to tell where it ends: kept out of every chunk of a city, and of those with ruins outside it. */
         BY_CHUNK,
+        /** Dresses the mouths of caves, chunk by chunk: kept out of a city, and let be outside it, where half a mouth would look worse than a stone under moss. */
+        MOUTH,
         /** Depths lays the ground of its lands so, and leaves a city its room by itself, if it knows of cities ({@link DepthsLand}). */
         GROUND,
         /** The land's own trees, bushes and bamboo: they come up where there is room and light. */
@@ -56,8 +59,8 @@ public final class KeepOut {
     private static final Set<String> DEPTHS_GROUND = Set.of("steep_ground", "cold_ground", "dry_ground", "karst_pavement", "coast_ground", "water_ground", "wet_land", "fern_gullies", "veridium_crags",
             "land_blend", "marsh_edge", "blown_sand", "fine_sand");
     /** And those that set something down on it or cut into it. */
-    private static final Set<String> DEPTHS_LARGE = Set.of("boulder", "fallen_log", "mountain_rock", "mountain_pool", "dead_wood", "calcite_terraces", "root_knoll", "waterhole", "giant_mushroom",
-            "cave_rim_plants", "swamp_pools", "cave_rims", "cliff_caves");
+    private static final Set<String> DEPTHS_LARGE = Set.of("boulder", "fallen_log", "mountain_rock", "mountain_pool", "dead_wood", "calcite_terraces", "root_knoll", "waterhole", "giant_mushroom"),
+            DEPTHS_MOUTHS = Set.of("cave_rim_plants", "swamp_pools", "cave_rims", "cliff_caves");
     private static final Map<Feature<?>, Rule> RULES = new ConcurrentHashMap<>();
 
     private static Rule rule(Feature<?> f) {
@@ -68,7 +71,7 @@ public final class KeepOut {
             if (id.getNamespace().equals(Spires.MOD_ID)) return Rule.FREE;
             if (k instanceof TreeFeature || k instanceof BambooFeature || name.equals("tree")) return Rule.TREE;
             if (id.getNamespace().equals("minecraft") && SMALL.contains(name)) return Rule.FREE;
-            if (id.getNamespace().equals("esoterra_depths")) return DEPTHS_GROUND.contains(name) ? Rule.GROUND : DEPTHS_LARGE.contains(name) ? Rule.BY_CHUNK : Rule.FREE;
+            if (id.getNamespace().equals("esoterra_depths")) return DEPTHS_GROUND.contains(name) ? Rule.GROUND : DEPTHS_LARGE.contains(name) ? Rule.BY_CHUNK : DEPTHS_MOUTHS.contains(name) ? Rule.MOUTH : Rule.FREE;
             return Rule.BY_PLACE;
         });
     }
@@ -88,14 +91,24 @@ public final class KeepOut {
         if (f.config() instanceof VegetationPatchConfiguration v && !Blocks.STONE.defaultBlockState().is(v.replaceable)) return false;
         Cities.World w = Cities.world(generator, level.getSeed());
         if (w == null || !level.getLevel().structureManager().shouldGenerateStructures()) return false;
-        Cities.Cell c = w.near(at.getX(), at.getZ(), 40);
+        int x = at.getX(), z = at.getZ();
+        Cities.Cell c = w.near(x, z, Cities.REACH);
         if (c == null) return false;
         City city = c.city();
-        if (rule == Rule.BY_CHUNK || rule == Rule.GROUND) return city.outside((at.getX() & ~15) + 8, (at.getZ() & ~15) + 8) < 22;
-        double out = city.outside(at.getX(), at.getZ()), over = at.getY() - city.level(at.getX(), at.getZ());
-        if (out >= 9 || over <= -DEEP) return false;
+        if (rule == Rule.BY_CHUNK || rule == Rule.MOUTH || rule == Rule.GROUND) {
+            int x0 = x & ~15, z0 = z & ~15;
+            return city.outside(x0 + 8, z0 + 8) < 22 || rule == Rule.BY_CHUNK && at.getY() > city.land(x, z) - DEEP && city.ruined(x0 - 5, z0 - 5, x0 + 20, z0 + 20);
+        }
+        boolean low = f.config() instanceof TreeConfiguration t && t.foliagePlacer instanceof BushFoliagePlacer;
+        if (city.outside(x, z) >= 9) {
+            // among the ruins out there it is only the stones it must not come up through, and the old roads are kept open
+            int by = low ? 1 : rule == Rule.TREE ? 2 : 6;
+            return at.getY() > city.land(x, z) - DEEP && (city.ruined(x - by, z - by, x + by, z + by) || rule == Rule.TREE && city.road(x, z));
+        }
+        double over = at.getY() - city.level(x, z);
+        if (over <= -DEEP) return false;
         // no tree on a roof, and the sand may lie deep in a street
-        return rule != Rule.TREE || over > 16 || !city.roots(at.getX(), at.getZ(), f.config() instanceof TreeConfiguration t && t.foliagePlacer instanceof BushFoliagePlacer);
+        return rule != Rule.TREE || over > 16 || !city.roots(x, z, low);
     }
 
     /** Whether another structure is kept from starting in a chunk, a city being there. */
@@ -106,8 +119,9 @@ public final class KeepOut {
         if (s.step() != GenerationStep.Decoration.SURFACE_STRUCTURES && !id.contains("mesa") && !id.contains("trail_ruins") && !id.contains("ruin")) return false;
         Cities.World w = Cities.world(generator, seed);
         if (w == null) return false;
-        // those whose people shoot at whoever comes by are kept out of sight of the walls
-        int x = chunk.getMiddleBlockX(), z = chunk.getMiddleBlockZ(), far = id.contains("outpost") || id.contains("mansion") ? 260 : 90;
+        // the houses of a village stand as far as eighty blocks from where it starts, and the ruins as far from the walls; those whose people shoot at
+        // whoever comes by are kept out of sight
+        int x = chunk.getMiddleBlockX(), z = chunk.getMiddleBlockZ(), far = id.contains("outpost") || id.contains("mansion") ? 260 : 170;
         Cities.Cell c = w.near(x, z, far + 10);
         return c != null && c.city().outside(x, z) < far;
     }

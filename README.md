@@ -4,7 +4,8 @@
 
 Somewhere past the next range of hills a tower stands over the trees, with three bronze rings turned green round its
 top. Walk up to it and the rest comes into view: a wall with half its towers fallen, roofs crowding up a hill, an
-aqueduct striding off into the land, domes with the sky in them. Then you are inside, in a lane no wider than your
+aqueduct striding off into the land, domes with the sky in them. Before that come the older ruins: a tower's stump in the
+grass, a length of some wall that ends in the air, an old road between tombs. Then you are inside, in a lane no wider than your
 arms, with houses leaning over it from both sides and a tree growing out of somebody's upper floor. Nobody has lived
 there for a very long time. Every beam, door and floorboard has rotted to nothing, and what is left belongs to the ivy,
 or to the sand.
@@ -27,6 +28,7 @@ A Forge mod for Minecraft 1.20.1.
 
 - [The cities](#the-cities)
 - [What stands in them](#what-stands-in-them)
+- [Outside the walls](#outside-the-walls)
 - [What they are built of](#what-they-are-built-of)
 - [Under the sand, under the leaves](#under-the-sand-under-the-leaves)
 - [Quiet](#quiet)
@@ -41,7 +43,7 @@ A Forge mod for Minecraft 1.20.1.
 
 ## The cities
 
-A city is 400 to 500 blocks across, with an aqueduct running on beyond its walls. On Tectonic's land there is about one
+A city is 400 to 500 blocks across, with an aqueduct running on beyond its walls and older ruins for some ninety blocks round them. On Tectonic's land there is about one
 to every 2,500 blocks; the plain overworld, cut up by rivers as it is, has room for far fewer. Each stands where its people
 would have wanted it, on a low hill or a broad level with water or mountains in sight and one kind of land all round it, and
 follows the ground it lies on: the wall runs along the shore, the cliff's edge and the edge of the next land, the streets
@@ -72,10 +74,32 @@ the sky, rising to its middle.
   domes and barrel vaults, chimneys, or wind catchers where it is dry.
 - **Over the lanes**: rooms on arches from one house to the next, and flying arches that keep two walls apart.
 - **In the courts and squares**: wells, fountains, benches, urns, tombs, a sundial, old stones with a sign cut in them.
-- **The wall** with its gates and towers, colonnades along the avenues, hooded figures taller than the houses, and the
+- **The wall** with its gates and towers, and pieces of [an older one](#outside-the-walls) farther out, colonnades along the avenues, hooded figures taller than the houses, and the
   **aqueduct**, whole for long stretches near the city and down to single piers out in the land.
 
 The bronze rings are these people's sign, on the towers and over the doors.
+
+## Outside the walls
+
+The town was wider once. Some fifty blocks out an **older wall** ran round it, lower than the one that stands now, and when
+it was given up most of its stones went into the new one. Pieces of it are left on every side: a length with its walk and
+its battlements still on it, a slope of rubble with the stump of a tower in it, a knee-high line of stones, and then nothing
+for a long way.
+
+An **old road** comes out of each of the city's gates where the land lets it, and goes on through the older wall. The towers
+of an outer gate may still stand there, some with the arch between them. Milestones and tombs line the road, here and there a
+small house for somebody's dead, and before the greatest of the gates two hooded figures. Farther out the turf closes over it.
+
+Between the two walls, and a little way beyond the older one, lie the **ruins of those who lived out there**, in pockets, on every side
+of the city. Each has one that shows from afar: a small tower broken open, a hall without a roof, a ring of columns, an arch. The rest
+one finds on coming nearer, for most of it is no higher than a step: the outline of a house in the grass, a few stumps of
+columns and one that lies where it fell, a floor, a corner with a window in it, steps up to a door that is gone, a well
+somebody filled in, a shrine. They were poor people's houses, of the land's own stones, and there is no more left in them than
+in the city's.
+
+Out there the land goes on as it was. Its trees, its grass and its flowers stand between the stones, though nothing grows up
+through them and the old roads stay open. In the desert the sand lies against them. It is also outside: what is about at
+night in that land is about there too.
 
 ## What they are built of
 
@@ -128,7 +152,7 @@ So are the grasses, the flowers and whatever climbs the walls.
 ## Quiet
 
 No monster spawns inside a city on the land or close outside its walls, by day or by night, from any mod; what is about elsewhere
-may still wander in, and the caves far below keep their own. Villages and boulders stay outside, and so does the forest,
+may still wander in, and the caves far below keep their own. Villages stay well away. Boulders and the forest stop at the walls,
 but for a tree here and there that found light enough in a court or a square. As you walk in, the city's name shows for a
 moment. A low wind blows in the stones, softer under a roof, now and then one of the old rings hums somewhere far off, dust
 hangs in the light, and at night a few motes glow. Pools lie still, with lilies on them in lands that have those. Some of
@@ -222,6 +246,9 @@ it, with the citadel and the towers round it, with the first.
    In an old world a city that reaches into explored land breaks off at its edge, and far land that Distant Horizons has
    already drawn stays as it was until someone goes there; delete `data/DistantHorizons.sqlite` in the world's folder to
    have it drawn again, cities and all.
+
+**From 0.5.0:** nothing changes inside the walls. The ruins outside them stand in land that has not been made yet, so a city
+you have walked round keeps its bare surroundings; go and find another.
 
 **From 0.4.0:** nothing changes in the cities you know, but the Sunbacks move in. The cities below stand only where the
 deep layers have not been made yet, so go somewhere new for them; an ancient city you have seen stays as it was.
